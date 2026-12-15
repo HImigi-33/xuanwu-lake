@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
 <title>被灯光筛选的记忆：玄武湖入夜后的“留痕”与“无痕” · 记住南京</title>
-<link rel="icon" href="data:,">
+<link rel="preload" href="./assets/lake.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23070b14'/%3E%3Cpath d='M7 26a17 17 0 0 1 34 0M4 31q10-4 20 0t20 0M10 37q7-3 14 0t14 0M14 24l10-5 10 5M20 24v4m8-4v4' stroke='%23efcc8d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
+@font-face{font-family:Lake;src:url("./assets/lake.woff2") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;--ink:#070b14;--paper:#f5f0df;--gold:#efcc8d;--dim:#b6c2cc;
-  --line:#ebdbb732;--serif:"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --line:#ebdbb732;--serif:Lake,"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
   --pad:clamp(22px,4.3vw,90px);--top:clamp(22px,4.7vh,64px);
 }
 *{box-sizing:border-box}
@@ -38,7 +40,7 @@ header>*{pointer-events:auto}
 .brand{display:flex;gap:15px;align-items:center;text-align:left}
 .brand>svg{width:49px;height:46px;color:var(--gold);stroke-width:1.3}
 .brand b{font:normal 21px/1.35 var(--serif);letter-spacing:.25em}
-.brand small{display:block;font:9px Georgia,serif;letter-spacing:.18em;color:var(--gold);margin-top:4px}
+
 .tools,.tool,.entry,.tip,.row,.phase,.actions{display:flex;align-items:center}
 .tools{gap:22px}
 .tool{gap:10px;font-size:13px;letter-spacing:.09em;min-height:44px}
@@ -51,10 +53,10 @@ header>*{pointer-events:auto}
 .divider{height:18px;border-left:1px solid #fff3}
 #full{justify-content:center;width:30px}
 #full svg{color:inherit}
-.intro{position:absolute;left:7.6%;top:48%;transform:translateY(-50%);transition:opacity .6s,transform 1s}
+.intro{position:absolute;left:var(--pad);top:48%;transform:translateY(-50%);transition:opacity .6s,transform 1s}
 .inside .intro{transform:translateY(-55%);opacity:0}
-.kicker{display:flex;align-items:center;gap:15px;color:var(--gold);font-size:13px;letter-spacing:.32em}
-.kicker:before{content:"";width:41px;height:1px;background:currentColor}
+
+
 h1,h2,p{margin:0;font-weight:normal}
 h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;margin:24px 0 12px -.045em;text-shadow:0 4px 30px #00132c}
 .subtitle{font:normal clamp(20px,1.87vw,36px)/1.65 var(--serif);letter-spacing:.19em;color:#efcf96}
@@ -62,15 +64,15 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 .entry{gap:24px}
 #enter{display:flex;align-items:center;justify-content:center;gap:30px;border-radius:40px;background:linear-gradient(110deg,#f8e2b6,#ebc78b);padding:0 29px;height:56px;font-weight:500;font-size:16px;letter-spacing:.13em;color:#19202b;box-shadow:0 4px 32px #f5bf5c16,inset 0 0 0 1px #fff4}
 #enter:hover{transform:translateY(-2px);box-shadow:0 4px 36px #ffc66435}
-#enter svg{width:27px;transition:transform .3s}
-#enter:hover svg{transform:translateX(4px)}
+
+
 .tip{font-size:13px;color:#c2cbd4;gap:9px;letter-spacing:.1em}
 .tip svg{width:17px}
 .credits{position:absolute;bottom:var(--top);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;color:#bdc6d0;font-size:13px;letter-spacing:.14em}
 .credits b{font:normal 16px var(--serif);color:#efe8d7;letter-spacing:.17em}
 .credits span{display:inline-block;margin:0 18px;height:12px;border-right:1px solid #d8c29073}
-.location{text-align:right;font:12px/1.8 Georgia;letter-spacing:.18em}
-.location strong{display:block;color:#e8d2aa;font-weight:normal;letter-spacing:.26em;font-size:13px}
+
+
 #notice{position:absolute;z-index:15;top:16%;left:50%;transform:translate(-50%,-10px);background:#080f1ee8;color:var(--gold);border:1px solid var(--line);border-radius:6px;opacity:0;padding:12px 22px;max-width:90%;width:max-content;font-size:14px;text-align:center;transition:.45s;pointer-events:none}
 #notice.show{opacity:1;transform:translate(-50%,0)}
 #era{display:none;border:1px solid var(--line);border-radius:28px;padding:0 18px;background:#08101da6}
@@ -111,8 +113,9 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #time{width:100%;height:40px;appearance:none;cursor:pointer;margin:0;background:linear-gradient(90deg,#f6d18e var(--progress),#c1d0dc66 var(--progress)) center/100% 2px no-repeat}
 #time::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#ffe6af;border-radius:50%;box-shadow:0 0 0 5px #edc58131,0 0 16px #ffc677}
 #time::-moz-range-thumb{border:none;background:#ffe6af;border-radius:50%;box-shadow:0 0 12px #ffc677}
-#ticks{display:flex;justify-content:space-between;margin:1px 62px 0}
-#ticks button{min-height:44px;display:flex;align-items:center;gap:10px;color:#c1cbd2;font-size:13px;letter-spacing:.09em}
+#ticks{position:relative;height:49px;margin:0}
+#ticks button{position:absolute;top:-3px;display:flex;align-items:center;flex-direction:column;gap:2px;color:#c1cbd2;font-size:12px;letter-spacing:.08em;min-height:46px;min-width:54px;white-space:nowrap;transform:translateX(-50%)}
+#ticks button:before{content:"";position:absolute;bottom:calc(100% + 10px);width:1px;height:9px;background:#f6dfabcc;pointer-events:none}
 #ticks b{font:18px Georgia;letter-spacing:.04em}
 #ticks button.active,#ticks button:hover{color:var(--gold)}
 .actions{position:absolute;right:var(--pad);bottom:calc(19vh + 32px);gap:10px;flex-direction:column}
@@ -143,7 +146,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #caption{display:none;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);color:var(--gold);font:18px var(--serif);letter-spacing:.24em;white-space:nowrap}
 .ancient #caption{display:block}
 @media(max-width:980px){
- .intro{left:6%}
+ .intro{left:var(--pad)}
  #timeline{width:88%}
  .panel{max-height:60%;top:45%}
  #ticks button{flex-direction:column;gap:2px}
@@ -151,18 +154,18 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 }
 @media(max-width:700px){
  :root{--pad:5vw;--top:max(17px,env(safe-area-inset-top))}
- .brand{gap:8px}.brand>svg{width:35px;height:35px}.brand b{font-size:17px}.brand small{font-size:7px}
+ .brand{gap:8px}.brand>svg{width:35px;height:35px}.brand b{font-size:17px}
  .tools{gap:11px}.tool{font-size:12px;gap:6px}.divider{display:none}
  #cover:after{background:linear-gradient(#050b176b,#050b1700 24%,#04101d30 41%,#020817ac 83%,#020914e6)}
- .intro{top:auto;bottom:16%;transform:none;left:7%;width:90%}
+ .intro{top:auto;bottom:16%;transform:none;left:var(--pad);width:90%}
  h1{font-size:9.4vw;margin:15px 0 6px;letter-spacing:.035em}
  .subtitle{font-size:4.1vw;letter-spacing:.11em}.quote{font-size:14px;margin:22px 0 28px;letter-spacing:.06em}
  .entry{gap:14px}.tip{font-size:11px;letter-spacing:.03em;gap:5px}
  #enter{height:49px;gap:14px;padding:0 20px;font-size:14px}
- .kicker{font-size:11px;gap:11px}.kicker:before{width:28px}
- .credits{font-size:11px;letter-spacing:.05em;left:7%}.credits b{display:block;margin-bottom:3px;font-size:13px}.credits span{display:none}
- .location{font-size:9px;letter-spacing:.04em}.location strong{font-size:10px;letter-spacing:.12em}
- .inside #soundText,.inside #full{display:none}.inside .brand small{letter-spacing:.09em}.inside .tools{gap:8px}.inside .brand b{letter-spacing:.14em}
+
+ .credits{font-size:11px;letter-spacing:.05em;left:var(--pad)}.credits b{display:block;margin-bottom:3px;font-size:13px}.credits span{display:none}
+
+ .inside #soundText,.inside #full{display:none}.inside .tools{gap:8px}.inside .brand b{letter-spacing:.14em}
  #era{font-size:11px;letter-spacing:0;padding:0 12px;min-height:38px}
  #era svg{width:17px}
  #hud{top:83px}#clock{font-size:35px}#hud dl{gap:3px 11px;margin-top:10px}#hud dt,#hud dd{font-size:11px}
@@ -178,7 +181,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  #notice{font-size:12px;top:23%;padding:10px 15px}
  #caption{font-size:13px}
 }
-@media(max-height:570px){
+@media(max-height:570px) and (orientation:landscape){
  :root{--top:12px}.intro{top:49%;bottom:auto;transform:translateY(-50%)}h1{font-size:8vh;margin:8px 0}.subtitle{font-size:4vh}.quote{margin:10px 0 16px;font-size:13px}#enter{height:42px}.credits{font-size:10px}#hud{top:68px}#clock{font-size:28px}#hud dl{margin-top:5px;gap:0 7px}#hud dt,#hud dd{font-size:11px}#timeline{bottom:5px}#hint{margin:0}#ticks button{flex-direction:row;gap:4px;font-size:11px}#ticks b{font-size:14px}.actions{bottom:107px}.panel{top:53%;max-height:68%}.label:after{height:6px}
 }
 /* 梁洲题签在紧凑视口分两行，给库房和界石留出各自的位置。 */
@@ -243,7 +246,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #about form{position:sticky;top:0;height:0;z-index:2}
 #about .close{right:17px;top:16px}
 #about .close:focus:not(:focus-visible){outline:none}
-.archiveHead{padding:27px 40px 23px;background:linear-gradient(90deg,#09111f 6%,#09111fe8 37%,transparent 97%),linear-gradient(0deg,#0a1320,transparent 55%),url('./assets/m05_wall_boat.jpg') right 42% / 64% auto no-repeat}
+.archiveHead{padding:27px 40px 23px;background:linear-gradient(90deg,#09111f 6%,#09111fe8 37%,transparent 97%),linear-gradient(0deg,#0a1320,transparent 55%),url('./assets/m05_wall_boat.webp') right 42% / 64% auto no-repeat}
 .archiveHead h2{font:normal clamp(25px,3.2vw,36px)/1.45 var(--serif);margin:9px 0 6px;letter-spacing:.1em}
 .archiveHead p{font-size:13px;letter-spacing:.09em;color:#bfcad3}
 .archiveBody{display:grid;grid-template-columns:1fr 1fr;padding:7px 40px 23px;gap:34px}
@@ -311,7 +314,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  .evidence{border:none;padding:0;margin-top:24px}
  #about footer{margin:0 21px}
 }
-@media(max-width:355px){.brand small{display:none}.tool,#guide,#info,#sound,#full,.inside #era{width:35px}}
+@media(max-width:355px){.tool,#guide,#info,#sound,#full,.inside #era{width:35px}}
 @media(max-height:560px) and (orientation:landscape){
  #guideStill{left:auto;bottom:auto;right:4%;width:35%;top:47%;transform:translateY(-50%);display:block}
  #filmImage{width:100%}
@@ -320,6 +323,124 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  #guideStill p{font-size:11px}#filmStamp{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* 刻度相对滑块圆心定位。小屏上相邻文字朝两边展开，短线始终对准时间。 */
+#hud{isolation:isolate}
+#hud:before{content:'';position:absolute;inset:-50px -85px -52px -110px;z-index:-1;background:radial-gradient(ellipse,#030914dd 17%,#03091495 48%,transparent 74%)}
+.timeTitle{font:13px var(--serif);letter-spacing:.29em;color:#eee0c4;margin-bottom:9px}
+#hud dd{font-variant-numeric:tabular-nums}
+#hud dt,#hud dd{font-size:13px}
+#db{font-size:12px;color:#e3ddcc}
+.label.place{background:radial-gradient(ellipse farthest-side at 50% 24%,#020815d9 28%,transparent 100%);padding:1px 10px 0;color:#ede2c8}
+#capturedLevel{margin-top:14px;font-size:12px;color:#c4b697}
+#beamHint{font:14px var(--serif);letter-spacing:.16em;color:#d4c8ae;transition:opacity .9s;text-shadow:0 1px 6px #000}
+#beamHint.found{opacity:0}
+#about .listening{border-top:1px solid var(--line);margin:0 40px;padding:20px 0;color:#c9d4dc;font-size:14px;line-height:1.85}
+.listening h3{font:21px/1.5 var(--serif);color:#f7f0dd;letter-spacing:.08em;margin:0 0 9px}
+#samples{display:flex;height:100px;margin-top:12px;background:repeating-linear-gradient(to top,#ffffff12 0 1px,transparent 1px 25%)}
+#samples button{flex:1;position:relative}
+#samples button:after{content:'';position:absolute;bottom:0;width:clamp(6px,1vw,14px);left:50%;transform:translateX(-50%);height:var(--level);background:#7596ad}
+#samples button[aria-pressed=true]:after{background:var(--gold);box-shadow:0 0 13px #efcc8d35}
+#samples button:focus-visible{outline-offset:-2px}
+#sampleRead{display:block;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums;margin:7px 0}
+.axis{display:flex;justify-content:space-between;color:#9fb0c2;font-size:11px}
+.listening details{font-size:13px;color:#b2c0cc}
+.listening summary{cursor:pointer}
+#sampleList{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));padding-left:20px;font:13px/2 monospace}
+#sampleList li::marker{color:#a9b4c2}
+#guideStill.pair{width:min(44vw,650px)}
+.pair #filmImage{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%}
+.pair #filmImage>div{position:relative;width:100%}
+.pair #filmImage img{height:auto;width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover}
+.pair #filmImage span{display:block;background:#050b15;padding:8px 4px;font-size:13px;text-align:center;color:#f2d598}
+@media(max-width:1120px){
+ #ticks button:nth-child(3){align-items:flex-end;transform:translateX(-100%)}
+ #ticks button:nth-child(4){align-items:flex-start;transform:none}
+}
+@media(max-width:700px){
+ #about .listening{margin:0 20px}
+ .timeTitle{font-size:11px;margin-bottom:3px}
+ #hud dt,#hud dd,#db{font-size:11px}
+ #time{min-width:0}
+ #ticks{margin:0;height:42px}
+ #ticks button{top:0;min-width:46px;min-height:40px;font-size:10px;gap:1px}
+ #ticks button:before{bottom:calc(100% + 14px)}
+ #ticks button:nth-child(3){transform:translateX(-100%)}
+ #ticks button:nth-child(4){transform:none}
+ #ticks button:nth-child(3):before{right:0}
+ #ticks button:nth-child(4):before{left:0}
+ #guideStill.pair{width:90%;display:block}
+ .pair #filmImage span{font-size:11px;padding:4px 0}
+ .pair #filmStamp{display:none}
+ .pair h2:before{content:"09.19　";color:var(--gold);font-size:12px}
+ #guideStill.pair h2{margin:0 0 3px}
+ #guideStill.pair figcaption{padding:9px 14px 11px}
+ body:has(#detail:not([hidden])) #timeline,body:has(#detail:not([hidden])) #hud{visibility:hidden}
+ #detail{max-height:57%}
+ #beamHint{display:none}
+ .intro{bottom:14.6%}
+ .quote{margin:13px 0 20px;line-height:1.68}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #ticks{height:39px}
+ #ticks button{flex-direction:column;gap:1px;font-size:10px;min-height:37px}
+ #ticks button:before{bottom:calc(100% + 12px)}
+ #hud .timeTitle{display:none}
+ #beamHint{display:none}
+ #guideStill.pair{width:43%;top:45%;left:auto;right:3%}
+ .pair #filmImage span{font-size:10px}
+ .intro{bottom:auto}
+ .quote br{display:none}
+}
+@media(max-width:365px){
+ .quote{font-size:12px}
+ #ticks b{font-size:13px}
+ .row{gap:6px}
+}
+.albumPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.albumPair button{font:14px var(--serif);color:var(--gold);text-align:left;cursor:zoom-in}
+.albumPair img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px}
+@media(max-width:700px){
+ .albumPair button{font-size:12px}
+ #ticks b{letter-spacing:0}
+}
+@media(max-width:700px) and (max-height:720px) and (orientation:portrait){
+ .intro{bottom:12.5%}
+ .intro h1{font-size:8.7vw;margin:4px 0}
+ .quote{font-size:13px;margin:10px 0 14px}
+ #enter{height:43px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .quote{font-size:12px;letter-spacing:.06em}
+ .quote br{display:block}
+ #guideStill.pair{display:block;top:47%;bottom:auto;width:44%;right:3%;left:auto}
+ #ticks button{flex-direction:column}
+}
+#trace{margin:13px 0 10px;font-size:12px;color:#c8d3dc;font-variant-numeric:tabular-nums}
+#trace>div:not(.traceAxis){display:grid;grid-template-columns:50px auto;align-items:end;margin-top:11px}
+#trace>div>div{display:grid;grid-template-columns:repeat(19,1fr);border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,#98b9ca13 0 1px,transparent 1px calc(100% / 19))}
+#trace>div>div>span{display:flex;flex-direction:column-reverse;gap:2px;align-items:center;padding-bottom:4px}
+#trace i{width:6px;height:6px;border-radius:50%;background:#ecca92}
+#trace .movie{background:#8dc5e6}
+.traceAxis{display:grid;grid-template-columns:6fr 6fr 7fr;position:relative;margin:3px 0 0 50px;color:#a2b7c7}
+.traceAxis span:last-child{position:absolute;right:0}
+.traceNote{font-size:12px;color:#b2c0cc}
+.coda #caption{animation:finalLine 1.5s both;letter-spacing:.14em}
+@keyframes finalLine{from{opacity:0}to{opacity:1}}
+@media(max-width:700px) and (orientation:portrait){
+ .ancient.coda:has(#history:not([hidden])) #caption{display:block;bottom:auto;top:16%;font-size:clamp(12px,3.5vw,17px);letter-spacing:.06em}
+ #hud dl{grid-template-columns:max-content max-content}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #hud{top:67px}
+ #hud dl{margin-top:6px}
+ #clock{font-size:28px}
+ #detail{max-height:62%}
+ .quote{margin:7px 0 12px}
+ .intro{bottom:13%}
+ .intro .subtitle{font-size:3.8vw}
+ #hint{font-size:10px;letter-spacing:.02em}
+ #ticks button{font-size:9px}
+}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -335,7 +456,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 <header>
  <button class="brand" id="brand" aria-label="记住南京，返回序幕">
   <svg viewBox="0 0 54 48" aria-hidden="true"><path d="M6 29a21 21 0 1 1 42 0M2 31q9-6 21-1t29-1M6 36q8-4 19 0t22-1M13 41q8-2 14 0t13-1M22 45h9"/><path d="M12 26l10-4v-3h10v3l10 4M19 21l8-5 8 5M27 11v5M16 24v4m7-5v5m8-5v6m7-5v5"/><circle cx="37" cy="11" r="3" fill="currentColor" stroke="none"/></svg>
-  <span><b>记住南京</b><small>MEMORY OF NANJING</small></span>
+  <span><b>记住南京</b></span>
  </button>
  <div class="tools">
   <button class="tool" id="guide" aria-label="自动夜游导览" aria-pressed="false" title="自动夜游导览 · 45 秒">
@@ -356,8 +477,8 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  <div id="viewport" aria-label="可旋转缩放的玄武湖五洲夜景"></div><div class="wash"></div>
  <div id="labels"></div>
  <section id="hud" aria-label="田野观测">
-  <div id="clock">19:20</div>
-  <dl><dt>录音电平参考</dt><dd id="db">−16.0 dB</dd><dt>相册可见密度</dt><dd id="density">高</dd></dl>
+  <div class="timeTitle">夜游时间</div><div id="clock">19:20</div>
+  <dl><dt>相册留痕</dt><dd id="density">10 条 / 10 分钟</dd><dt id="recordLabel">录音电平</dt><dd id="db">无采样</dd></dl>
  </section>
  <div class="actions">
   <button class="round" id="reset" aria-label="复位视角" title="复位视角"><svg><use href="#home"/></svg></button>
@@ -370,15 +491,15 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <span style="font:16px Georgia;color:#c2cdd7">22:30</span>
   </div>
   <div id="ticks">
-   <button data-t="0"><b>19:20</b>入夜留痕</button><button data-t="55"><b>20:15</b>城墙繁华</button>
-   <button data-t="157"><b>21:57</b>闭园退潮</button><button data-t="175"><b>22:15</b>暗处无痕</button>
+   <button data-t="0"><b>19:20</b>亮灯留痕</button><button data-t="55"><b>20:15</b>台城灯火</button>
+   <button data-t="157"><b>21:57</b>退潮临界</button><button data-t="175"><b>22:15</b>暗处无痕</button>
   </div>
  </section>
- <div id="caption">后湖 · 夜间严禁点灯</div>
+ <div id="caption">后湖　夜间严禁点灯</div>
  <aside class="panel" id="detail" hidden aria-label="记忆详情">
   <button class="close round" aria-label="关闭详情"><svg><use href="#cross"/></svg></button>
   <button id="enlarge" aria-label="放大原图"><img id="photo" alt=""></button><p id="photoFail" hidden>未找到这张田野影像</p>
-  <div class="pad"><div class="phase" id="stamp"></div><h2 id="subject"></h2><p id="description"></p></div>
+  <div class="pad"><div class="phase" id="stamp"></div><h2 id="subject"></h2><p id="description"></p><div id="capturedLevel" hidden></div></div>
  </aside>
  <figure id="guideStill" hidden>
   <div id="filmImage"></div>
@@ -395,15 +516,14 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 <section id="cover" aria-label="序幕">
  <canvas id="painting" aria-hidden="true"></canvas>
  <div class="intro">
-  <div class="kicker">玄武湖 · 夜游档案</div>
   <h1>被灯光筛选的记忆</h1>
   <h2 class="subtitle">玄武湖入夜后的“留痕”与“无痕”</h2>
-  <p class="quote">如果没有灯光，我们会记住怎样的南京？</p>
-  <div class="entry"><button id="enter" aria-label="进入夜游玄武湖（建议开启声音）">进入夜游玄武湖<svg viewBox="0 0 30 20"><path d="M1 10h27l-7-6"/></svg></button>
+  <p class="quote">走到背光的湖岸，还有人坐着。<br>举起手机的人却少了。</p>
+  <div class="entry"><button id="enter" aria-label="进入夜游玄武湖（建议开启声音）">进入夜游玄武湖</button>
    <span class="tip"><svg viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 12h4v9H5q-2 0-2-2zm18 0h-4v9h2q2 0 2-2z"/></svg>建议开启声音</span>
   </div>
  </div>
- <footer class="credits"><div><b>许航源　孙浩钧</b><span></span>南京大学 · 课程期末项目</div><div class="location"><strong>南京 · 玄武湖</strong>32°04′ N　118°48′ E</div></footer>
+ <footer class="credits"><div><b>许航源　孙浩钧</b><span></span>南京大学 · 课程期末项目</div><div id="beamHint">移动微光，看看暗处还有谁</div></footer>
 </section>
 <dialog id="about" aria-labelledby="archiveTitle">
  <form method="dialog"><button class="close round" aria-label="关闭田野档案" autofocus><svg><use href="#cross"/></svg></button></form>
@@ -417,7 +537,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <h3 id="processHeading">从湖岸到相册</h3>
    <ol class="process">
     <li><strong>注意</strong><p>金色的台城在我们的相册里反复出现。走到背光的湖岸，还有人坐着，举起手机的人却少了。</p></li>
-    <li><strong>调查</strong><p>我们把两晚的照片和视频按时间、地点排开，对照同一画面里的明暗分界，也听人声何时退去。</p></li>
+    <li><strong>调查</strong><p>我们把两晚的影像按时间和地点排开。9 月 19 日，空船码头与人群经过的柳树下，两张照片只差四分钟。</p></li>
     <li><strong>转化</strong><p>选出 12 处记忆，让配乐随灯光退去，留下湖边的底噪。21:45 后，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
     <li><strong>共享</strong><p>你可以跟着 45 秒导览重走湖岸，也可以停在某一刻。换你来拍，哪一段南京的夜晚会留在相册里？</p></li>
    </ol>
@@ -437,14 +557,36 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <div class="references"><a href="https://www.dajs.gov.cn/art/2022/2/28/art_40_8495.html" target="_blank" rel="noopener noreferrer" title="南京复原明代“国家档案馆”">江苏档案信息网</a><a href="https://www.ccdijl.gov.cn/ztjc/ljwh/202405/t20240511_8906957.html" target="_blank" rel="noopener noreferrer" title="吉林省纪委监委转载的史料">《玄武湖上藏宝册》</a></div>
   </section>
  </div>
+ <section class="listening" aria-labelledby="traceHead">
+  <h3 id="traceHead">两晚，哪些时刻留在相册里？</h3>
+  <div id="trace" role="img" aria-label="8 月 25 日，19:20 至 19:29 有十条，21:49 至 21:59 有十三条。9 月 19 日，20:08 至 20:25 有十四条。"></div>
+  <p class="traceNote">每个点代表一条影像。金色是照片，蓝色是视频。37 条能核对到拍摄时间，另外两张照片缺少时间信息。空白只表示我们没有对应的记录。</p>
+ </section>
+ <section class="listening" aria-labelledby="pairHead">
+  <h3 id="pairHead">同一晚，只差四分钟</h3>
+  <p>9 月 19 日。先拍到空船，再拍到人群。两处离闭园都还早。</p>
+  <div class="albumPair">
+   <button data-pic="10"><img loading="lazy" src="./assets/m10_empty_boats.webp" alt="暗岸边停放的小船"><span>20:08　空船码头</span></button>
+   <button data-pic="1"><img loading="lazy" src="./assets/m02_walkway_crowd.webp" alt="柳树灯光下走过的人群"><span>20:12　绿柳步道</span></button>
+  </div>
+ </section>
+ <section class="listening" aria-labelledby="soundHead">
+  <h3 id="soundHead">临近闭园，声音又大了</h3>
+  <p>8 月 25 日，21:55 的两段录音都低于 −36 dBFS。到了 21:57，另一段的平均电平回到 −23.6 dBFS。沿湖走过不同的地方，声音几次起落。</p>
+  <div id="samples" role="group" aria-label="按拍摄先后排列的十三段视频，选择查看平均录音电平"></div>
+  <div class="axis"><span>第 1 段</span><span>按拍摄顺序</span><span>第 13 段</span></div>
+  <output id="sampleRead" aria-live="polite"></output>
+  <details><summary>查看时间和测量方法</summary><p>时间取自视频文件名或拍摄元数据。每段视频使用 FFmpeg volumedetect 读取第一条音轨的平均电平，单位为 dBFS。各段长度、设备和位置不同，只用于描述这些录音。柱高从 −40 dBFS 起算，横向间距不代表时长。</p><ol id="sampleList"></ol></details>
+ </section>
  <footer>
-  <p>沙盘位置与灯光变化为艺术示意。相册密度只描述这组影像，无法据此推算景区客流。仪表按录音电平（dBFS）插值，未经现场声压校准，与播放音量无关。</p>
+  <p>沙盘位置与灯光变化为艺术示意。夜游时间串联两晚的影像。“相册留痕”合计两晚在同一十分钟内的已知记录。录音电平仅在有对应视频的分钟显示，未经现场声压校准，不能据此推算客流。</p>
   <p class="scoreCredit">配乐由 <a href="https://onsound.eu/" target="_blank" rel="noopener noreferrer">Alex-Productions</a> 创作。节选自
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year.html" target="_blank" rel="noopener noreferrer">Chinese New Year</a> 和
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year-is-coming.html" target="_blank" rel="noopener noreferrer">Chinese New Year Is Coming</a>，经剪辑、调速和混音。
   曲源 <a href="https://www.free-stock-music.com/" target="_blank" rel="noopener noreferrer">Free Stock Music</a> ·
   <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>。湖岸底噪根据玄武湖现场录音的频谱重建。</p>
   <p class="scoreCredit">远处的鸟鸣节选自 Diana Tudor 的<a href="https://commons.wikimedia.org/wiki/File:Common_Blackbird_song_(Turdus_merula).ogg" target="_blank" rel="noopener noreferrer">乌鸫录音</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），经滤波、剪辑和空间混音，作为展览配声使用。</p>
+  <p class="scoreCredit">标题字体 Noto Serif SC　<a href="./assets/OFL.txt" target="_blank" rel="noopener">SIL 开源字体许可</a></p>
  </footer>
 </dialog>
 <div id="notice" role="status"></div>
@@ -492,12 +634,111 @@ function planCity(){
  return plan
 }
 const skyline=planCity();
+// 两层同构的南岸剪影。探照时只揭开指针附近的暖色层，不改变远处城市的曝光。
+let bankNight,bankLight;
+const lampPoint={x:-1000,y:-1000,power:0,on:false};
+function makeBank(lit){
+ const layer=document.createElement('canvas');layer.width=W;layer.height=H;
+ const c=layer.getContext('2d'),r=random(91925);
+ const scale=mobile?Math.min(W/700,H/1430):Math.min(W/1460,H/870);
+ const cx=W*(mobile?.774:.815),cy=H*(mobile?.552:.865);
+ c.translate(cx,cy);c.scale(scale,scale);
+ const ink=lit?'#352c24':'#050d17',edge=lit?'#e7c28a':'#5c7180',stone=lit?'#605142':'#132030',black='#030911';
+ function shape(path,fill,stroke,width=1){
+  const p=new Path2D(path);
+  if(fill){c.fillStyle=fill;c.fill(p)}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)}
+ }
+ function line(x,y,x2,y2,color,width=1){
+  c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+ }
+ function dot(x,y,rx,ry,col,angle=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,angle,0,TAU);c.fill()}
+ const base=x=>12-.154*x+.000032*x*x;
+ const end=(W-cx)/scale+30;
+ c.beginPath();c.moveTo(-1300,base(-1300));for(let i=-1300;i<end+20;i+=12)c.lineTo(i,base(i));c.lineTo(end,1200);c.lineTo(-1300,1200);c.closePath();c.fillStyle=lit?'#302821':'#040a13';c.fill();
+ for(let j=0;j<4500;j++){
+  const x=r()*1360-880,y=base(x)+r()*210;
+  line(x,y,x+2+r()*22,y-.4-r()*3,r()>.5?'#b7c2d410':'#00030cb0',r()*1.5)
+ }
+ // 临水石沿和窄栏。远侧的柱距随透视逐渐缩小。
+ for(let i=-11;i<6;i++){
+  const x=104*i+2.46*i*i,x2=104*(i+1)+2.46*(i+1)*(i+1);
+  const y=base(x),y2=base(x2),a=1+x*.00047,b=1+x2*.00047;
+  if(x>end)break;
+  line(x,y+1,x2,y2+1,stone,10*a);
+  line(x,y-4,x2,y2-4,edge,.8*a);
+  line(x,y+7,x2,y2+7,black,3);
+  for(const h of [23,59]){
+   const thick=h===59?6:2;
+   line(x,y-h*a,x2,y2-h*b,black,thick*a);
+   line(x,y-(h+thick/2)*a,x2,y2-(h+thick/2)*b,edge,.8*a)
+  }
+  for(let q=1;q<=5;q++){
+   const t=q/6,u=x+t*(x2-x),v=y+(y2-y)*t,k=a+t*(b-a);
+   line(u,v-5*k,u,v-58*k,ink,2*k);line(u+.7*k,v-22*k,u+.7*k,v-56*k,stone,.6)
+  }
+  c.save();c.translate(x,y);c.scale(a,a);
+  c.fillStyle=ink;c.fillRect(-5,-65,10,70);c.fillStyle=stone;c.fillRect(-5,-64,2,64);
+  c.fillStyle=black;c.fillRect(-7,-66,14,5);c.fillRect(-7,-7,14,12);
+  line(-7,-66,7,-66,edge,1);dot(0,-69,4,4,ink);c.restore()
+ }
+ // 透过月光可以看见背影，探照时再看到衣褶、头发和长椅木纹。
+ c.save();c.transform(1,-.146,0,1,0,34);
+ for(const x of [-81,74]){
+  line(x,0,x-4,42,black,6);line(x-3,4,x+14,40,black,3);
+  line(x+3,0,x,41,stone,1)
+ }
+ for(let j=0;j<3;j++){c.fillStyle=ink;c.fillRect(-98,j*4,191,4);line(-98,j*4,93,j*4,stone,1)}
+ function person(x,y,k,lean,hair){
+  c.save();c.translate(x,y);c.scale(k,k);c.transform(1,.146,lean,1,0,0);
+  const coat=lit?(hair?'#735745':'#4e504d'):(hair?'#0b121c':'#101c28');
+  const shade=lit?'#302824':'#040c15';
+  shape('M-19 -5 Q-23 -14 -19 -27 L-18 -57 Q-19 -68 -9 -71 L-7 -80 L8 -79 L10 -71 Q21 -68 22 -55 L27 -22 L20 -14 L20 -5 Q12 2 -19 -5',coat);
+  shape('M-15 -65 Q-22 -64 -24 -50 L-29 -26 Q-30 -22 -35 -18 L-30 -12 Q-21 -15 -17 -26 L-10 -52 M19 -60 L25 -51 Q28 -39 31 -30 L36 -25 L30 -19 L19 -29',coat);
+  shape('M-21 -5 Q-25 -11 -18 -31 L-15 -47 L-12 -33 L-10 -32 L-15 -16 Q2 -20 15 -15 L19 -29 L23 -9 L16 0 L-18 0Z',shade);
+  shape('M-11 -78 Q-16 -87 -13 -96 Q-12 -105 -3 -106 Q10 -109 14 -98 L14 -90 L17 -86 L14 -84 L12 -78 L8 -76 L7 -67 L-7 -69Z',lit?'#986c4e':'#0d1420');
+  shape(hair?'M-14 -89 Q-16 -105 -5 -108 Q9 -111 14 -100 Q17 -91 12 -87 Q11 -74 20 -62 Q12 -57 7 -63 L9 -58 Q-8 -57 -20 -66 Q-11 -76 -14 -89':'M-13 -86 Q-17 -98 -11 -105 Q-3 -112 8 -107 Q14 -104 15 -97 L13 -91 Q11 -94 10 -88 L7 -81 Q-2 -79 -10 -82Z',black);
+  if(hair)dot(-11,-102,7,8,black);
+  shape('M-14 -94 Q-11 -112 6 -107',null,edge,.85);
+  shape('M-27 -34 Q-23 -63 -16 -66 L-9 -70',null,edge,1.05);
+  shape('M-14 -29 Q-9 -23 7 -24 M-10 -36 Q-4 -34 2 -35 M15 -56 L21 -40',null,stone,1.1);
+  if(!hair)shape('M-11 -72 Q0 -67 11 -71 L11 -67 L-12 -69Z',stone);
+  c.restore()
+ }
+ person(-29,2,1.14,-.084,false);person(25,3,.97,.055,true);
+ for(const dx of [-85,76])line(dx,-36,dx,3,black,4);
+ for(let j=0;j<3;j++){
+  const y=-32+j*10;c.fillStyle=ink;c.fillRect(-96,y,188,8);
+  line(-96,y,91,y,lit?'#a3835b':'#243343',.9)
+ }
+ c.restore();
+ // 画面边缘的芦叶与柳丝只占前景的一角。
+ for(let i=0;i<480;i++){
+  const x=r()*(end+960)-960;if(x>-165&&x<135)continue;
+  const y=base(x)+34+r()*76,len=(8+54*r()**3)*(x>0?1.5:.87),bend=(r()-.56)*len;
+  c.fillStyle=r()<.7?black:ink;c.beginPath();c.moveTo(x,y);
+  c.quadraticCurveTo(x+bend*.28,y-len*.65,x+bend,y-len);
+  c.quadraticCurveTo(x+bend*.32+4,y-len*.63,x+2,y);c.fill()
+ }
+ c.resetTransform();
+ return layer
+}
+function shine(e){
+ if(entered||e.target.closest('button'))return;
+ lampPoint.x=e.clientX*W/innerWidth;lampPoint.y=e.clientY*H/innerHeight;
+ lampPoint.on=true;
+ if(e.clientX/innerWidth>.65&&e.clientY/innerHeight>(mobile?.36:.67))$('beamHint').classList.add('found');
+ if(still)drawIntro(0,true)
+}
+$('cover').addEventListener('pointermove',shine);
+$('cover').addEventListener('pointerdown',shine);
+$('cover').addEventListener('pointerleave',()=>{lampPoint.on=false;if(still)drawIntro(0,true)});
 function paint(){
  const r=random(8250919),sin=Math.sin,cos=Math.cos;
- const d=Math.min(devicePixelRatio||1,2,2450/innerWidth);
+ const d=Math.min(devicePixelRatio||1,2,2450/innerWidth,Math.sqrt(3300000/(innerWidth*innerHeight)));
  W=canvas.width=Math.round(innerWidth*d); H=canvas.height=Math.round(innerHeight*d);
  mobile=W/H<.86;unit=Math.min(W/(mobile?740:1520),H/(mobile?1230:820));
- const u=unit,Y=shore=Math.round(H*(mobile?.414:.637)),mx=W*(mobile?.62:.733),my=Y*(mobile?.358:.415);
+ const u=unit,Y=shore=Math.round(H*(mobile?.385:.637)),mx=W*(mobile?.62:.733),my=Y*(mobile?.358:.415);
  picture=document.createElement('canvas');picture.width=W;picture.height=H;
  const c=picture.getContext('2d',{alpha:false});
  function fill(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -671,7 +912,7 @@ function paint(){
   fill(gx+(i+(j%4.4?0:2))*u,gy+(j-11)*u,4.6*u,1.85*u,'rgba(234,177,108,'+r()*.19+')')
  }
  for(let i of [-43,-14,14,43])haze(gx+i*u,Y-7*u,18*u,64*u,'#f7bc5c99');
- fill(gx-10*u,gy+3*u,20*u,8*u,'#251b16');c.fillStyle='#ffdb91';c.font=6*u+'px STSong,serif';c.textAlign='center';c.fillText('玄武门',gx,gy+9.35*u);
+ fill(gx-10*u,gy+3*u,20*u,8*u,'#251b16');c.fillStyle='#ffdb91';c.font=6*u+'px Lake,STSong,serif';c.textAlign='center';c.fillText('玄武门',gx,gy+9.35*u);
  for(let i=-1;i<=1;i++){
   let x=gx+i*29*u,a=(i===0?11:9)*u,y=Y-23*u;
   disc(x,y,a+2*u,'#d8a469');fill(x-a-2*u,y,a*2+4*u,24*u,'#d8a469');
@@ -702,7 +943,8 @@ function paint(){
   c.globalAlpha=r()*(.62-.35*v);fill(x,Y+v*(H-Y),u*r()*(4+20*v),(.35+r())*u,'#ffe7af')
  }
  c.globalAlpha=1;
- boat=[W*(mobile?.62:.676),Y+(H-Y)*(mobile?.13:.43)];
+ boat=[W*(mobile?.32:.57),Y+(H-Y)*(mobile?.095:.38)];
+ bankNight=makeBank(false);bankLight=makeBank(true);
  // 前景的水墨颗粒
  const data=c.getImageData(0,0,W,H),buf=data.data;
  for(let i=0;i<buf.length;i+=4){let n=(r()-.5)*7;buf[i]+=n;buf[i+1]+=n;buf[i+2]+=n}
@@ -733,8 +975,30 @@ function drawIntro(ms,force=false){
   let x=x0+7*u*Math.sin(k+t*.31),y=y0+13*u*Math.cos(k+t*.19);
   c.globalAlpha=(.4+.33*Math.sin(t*.84+k))*a;c.fillStyle='#ffd486';c.beginPath();c.arc(x,y,u*(.4+a*1.3),0,TAU);c.fill()
  }
- c.globalAlpha=1
+ c.globalAlpha=1;
+ c.drawImage(bankNight,0,0);
+ const light=lampPoint;
+ light.power=still?+light.on:light.power+.26*(+light.on-light.power);
+ if(light.power>.005){
+  const radius=u*(mobile?175:202),x=light.x,y=light.y;
+  const glow=c.createRadialGradient(x,y,0,x,y,radius);
+  glow.addColorStop(0,'#ffdeb140');glow.addColorStop(.38,'#ffdfb11e');glow.addColorStop(1,'#ffddb000');
+  c.save();
+  c.globalAlpha=light.power;
+  // 只在光束内显示栏杆和衣物的暖色细节。
+  const patch=beamPatch.getContext('2d');
+  const size=Math.ceil(radius*2);
+  if(beamPatch.width!==size)beamPatch.width=beamPatch.height=size;
+  patch.globalCompositeOperation='source-over';patch.clearRect(0,0,size,size);
+  patch.drawImage(bankLight,radius-x,radius-y);
+  const mask=patch.createRadialGradient(radius,radius,0,radius,radius,radius);
+  mask.addColorStop(0,'#fff');mask.addColorStop(.45,'#fffd');mask.addColorStop(1,'#fff0');
+  patch.globalCompositeOperation='destination-in';patch.fillStyle=mask;patch.fillRect(0,0,size,size);
+  c.drawImage(beamPatch,x-radius,y-radius);
+  c.fillStyle=glow;c.fillRect(x-radius,y-radius,size,size);c.restore()
+ }
 }
+const beamPatch=document.createElement('canvas');
 function coverLoop(t){if(!entered){drawIntro(t);requestAnimationFrame(coverLoop)}}
 paint();requestAnimationFrame(coverLoop);
 let repaint;
@@ -743,19 +1007,60 @@ addEventListener('resize',()=>{clearTimeout(repaint);repaint=setTimeout(()=>{if(
 <script>
 // 图片、标题、时间、阶段、文字。下方按导览图点位注入沙盘横纵坐标。
 const memories=[
- ['./assets/m01_xuanwumen.jpg','玄武门入口','21:49','亮灯留痕','三孔城门洞灯火通明，门前游人如织（实测声压 -22.3 dB），是夜游相册最先被点亮的记忆入口。'],
- ['./assets/m02_walkway_crowd.jpg','环洲绿柳步道','20:12','亮灯留痕','绿光垂柳下商亭明亮、人影攒动，照明与手机屏幕共同生产着高密度的“标准南京夜景”。'],
- ['./assets/m03_skyline_boats.jpg','西岸城市倒影','19:20','亮灯留痕','入夜初上，现代都市天际线倒映湖面，亮灯夜游船在水中划出清晰的消费轨迹。'],
- ['./assets/m04_ming_wall.jpg','台城明城墙段','20:11','亮灯留痕','金色射灯勾勒六百年明城墙与现代高楼，历史遗存经由景观亮化成为最易进入朋友圈的地标记忆。'],
- ['./assets/m05_wall_boat.jpg','城墙与夜游船','19:25','亮灯留痕','前景暗影荷叶与水中蓝光小船形成层次，相机本能地追逐着画面里最亮的金色灯带。'],
- ['./assets/m11_bridge_2157.jpg','五洲拱桥（闭园前 3 分钟）','21:57','退潮临界','临近夏令时 22:00 闭园，透过树影望去，亮灯拱桥上仅剩两三个零星剪影。'],
- ['./assets/m07_purple_tree.jpg','紫灯树下暗岸','20:10','退潮临界','远离主商业步道，紫白树影下的水岸边只有零星静坐与驻足背影，不再有人互相摆拍。'],
- ['./assets/m06_dark_leave.jpg','散场的暗处步道','21:53','退潮临界','光线转暗，游人成群离开，现场录下的环境声压从 -16.0 dB 骤降至 -36.2 dB。'],
- ['./assets/m09_light_cut.jpg','光暗刀口（核心样本）','20:19','暗处无痕','同一画框左半边被路灯打得发亮，右半边瞬间坠入漆黑湖面——灯光划出了可见记忆与无痕夜色的分界线。'],
- ['./assets/m08_quiet_dome.jpg','紫金山暗影远岸','21:55','暗处无痕','漆黑山影下只剩远处孤立微光倒映水面，现场声压低至 -36.6 dB，相机几乎难以对焦。'],
- ['./assets/m10_empty_boats.jpg','停运空船码头','20:08','暗处无痕','成排游船静置在灰暗水面上，画框内空无一人，只余远岸一条微弱的城市光带。'],
- ['./assets/m12_empty_rail.jpg','环湖路暗处栏杆','22:00+','暗处无痕','五洲闭园后唯有 9.8 公里环湖路 24 小时敞开，这段无人举机拍照的暗夜，成了最容易被相册遗忘的无痕记忆。']
+ ['./assets/m01_xuanwumen.webp','玄武门入口','21:49','亮灯留痕','三个门洞都亮着，门前挤满了人。画面最下边，一排后脑勺挡住了路。'],
+ ['./assets/m02_walkway_crowd.webp','环洲绿柳步道','20:12','亮灯留痕','柳条一直垂到行人头顶。左边的商亭亮着，几个人从树下朝镜头这边走来。'],
+ ['./assets/m03_skyline_boats.webp','西岸城市倒影','19:20','亮灯留痕','天还没黑透，高楼的灯已经在湖里亮了。远处一排小船，只看得见零星的光。'],
+ ['./assets/m04_ming_wall.webp','台城明城墙','20:11','亮灯留痕','城墙顶上，灯一盏挨着一盏。树枝挡住了半截墙，水里还能看见整片金色。'],
+ ['./assets/m05_wall_boat.webp','城墙与夜游船','19:25','亮灯留痕','岸边的荷叶只剩下一圈黑边。一只亮着蓝灯的船，正从城墙的倒影里经过。'],
+ ['./assets/m11_bridge_2157.webp','五洲拱桥','21:57','退潮临界','离闭园还有三分钟。隔着几棵树，桥上只看得见两三个小小的人影。'],
+ ['./assets/m07_purple_tree.webp','紫灯树下暗岸','20:10','退潮临界','紫白色的灯打在树冠上。再往下看，才看清岸边坐着的人。'],
+ ['./assets/m06_dark_leave.webp','散场的暗处步道','21:53','退潮临界','前面的人沿着步道往外走。头顶的柳条垂下来，远一点的背影就分不清了。'],
+ ['./assets/m09_light_cut.webp','光暗刀口','20:19','暗处无痕','左边的叶子，一片片都能数清。往右看，湖面黑了，只剩对岸一小段灯。'],
+ ['./assets/m08_quiet_dome.webp','紫金山暗影远岸','21:55','暗处无痕','山和夜空几乎连在一起。远岸亮着一座半圆形的建筑，水上只剩几道短短的光。'],
+ ['./assets/m10_empty_boats.webp','停运空船码头','20:08','暗处无痕','一排船停在左边的水面上。镜头里没有人，远处还能看见城里的灯。'],
+ ['./assets/m12_empty_rail.webp','环湖路暗处栏杆','22:00 后','暗处无痕','栏杆顺着湖岸伸进黑暗里。五洲已经闭园，外圈的环湖路还可以继续走。']
 ];
+const dates=['08.25','09.19','08.25','09.19','08.25','08.25','09.19','08.25','09.19','08.25','09.19','08.25'];
+const photoTime=i=>i===11?'田野笔记　22:00 后':'拍摄于 '+dates[i]+' '+memories[i][2];
+// 每项为原始视频的起始时间和第一条音轨的整段 mean_volume。两段同分钟的录音均保留。
+const records=[['19:26:34',-18],['21:49:45',-22.3],['21:50:26',-25.9],['21:50:53',-23.9],['21:52:01',-23.3],['21:52:35',-35.7],['21:53:27',-36.6],['21:54:27',-34.1],['21:55:25',-37.1],['21:55:45',-36.6],['21:56:20',-35.2],['21:57:58',-23.6],['21:59:38',-30.6]];
+const levelText=db=>'−'+Math.abs(db).toFixed(1);
+// 原始照片的 EXIF 或文件名时间。两张无时间元数据的 JPEG 只计入总数。
+const photoTimes=[
+ ['19:20','19:21','19:21','19:24','19:25','19:25','19:25','19:29','19:29','21:57'],
+ ['20:08','20:09','20:10','20:10','20:11','20:11','20:11','20:12','20:12','20:13','20:19','20:22','20:22','20:25']
+];
+const observations=[];
+for(let day=0;day<2;day++){
+ const row=document.createElement('div');
+ row.innerHTML='<span>'+(day?'09.19':'08.25')+'</span>';
+ const line=document.createElement('div');
+ const bins=Array.from({length:19},()=>line.appendChild(document.createElement('span')));
+ const add=(stamp,film=false)=>{
+  const [hour,minute]=stamp.split(':').map(Number),offset=hour*60+minute-1160;
+  observations.push({minute:offset,day,film});
+  const dot=document.createElement('i');dot.title=stamp+(film?' 视频':' 照片');
+  if(film)dot.className='movie';
+  bins[Math.floor(offset/10)].append(dot)
+ };
+ photoTimes[day].forEach(stamp=>add(stamp));
+ if(!day)records.forEach(([stamp])=>add(stamp,true));
+ row.append(line);$('trace').append(row)
+}
+$('trace').insertAdjacentHTML('beforeend','<div class="traceAxis"><span>19:20</span><span>20:20</span><span>21:20</span><span>22:30</span></div>');
+function inspectRecord(i){
+ const [stamp,db]=records[i];
+ $('sampleRead').textContent='8 月 25 日　'+stamp+'　'+levelText(db)+' dBFS';
+ Array.from($('samples').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+}
+records.forEach(([stamp,db],i)=>{
+ const b=document.createElement('button'),li=document.createElement('li');
+ b.setAttribute('aria-label',li.textContent=stamp+'　'+levelText(db)+' dBFS');
+ b.style.setProperty('--level',((40+db)/24*100)+'%');
+ b.onfocus=b.onclick=b.onpointerenter=()=>inspectRecord(i);
+ $('samples').append(b);$('sampleList').append(li)
+});
+inspectRecord(11);
 let time=0,ancient=false, playing=false,selected=-1,world,loading,waiting=false;
 let guide=null,requestGuide=false;
 // 前两轨为同长度乐段，第三轨为湖岸底噪。鸟鸣从进入暗岸的时刻单独计时。
@@ -855,15 +1160,24 @@ if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('当前浏览器不支持全屏展示')}};
 document.addEventListener('fullscreenchange',()=>{$('full').title=document.fullscreenElement?'退出全屏':'全屏展示';$('full').setAttribute('aria-label',$('full').title)});
 const ticks=[...document.querySelectorAll('#ticks button')];
+function positionTicks(){
+ const range=$('time').getBoundingClientRect(),rail=$('ticks').getBoundingClientRect();
+ for(const button of ticks)button.style.left=(range.left-rail.left+6.5+(range.width-13)*Number(button.dataset.t)/190)+'px'
+}
+new ResizeObserver(positionTicks).observe($('time'));
+addEventListener('resize',positionTicks);
+document.fonts.ready.then(positionTicks);
 function setTime(value){
  const before=time; time=Math.min(190,Math.max(0,Math.round(value)));
  const m=1160+time,clock=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
  $('time').value=time;$('time').setAttribute('aria-valuetext',clock);
  $('time').style.setProperty('--progress',(time/190*100)+'%');
  $('clock').textContent=clock;
- const delta=.3*time/190+.7*smooth(98,160,time);
- $('db').textContent='−'+(16+20.2*delta).toFixed(1)+' dB';
- $('density').textContent=time<102?'高':time<145?'中':'极低';
+ const sample=records.filter(([ts])=>ts.startsWith(clock));
+ $('recordLabel').textContent=sample.length?'08.25 录音':'录音电平';
+ $('db').textContent=sample.length?sample.map(r=>levelText(r[1])).join(' / ')+' dBFS':'该分钟无采样';
+ const count=observations.filter(item=>Math.floor(item.minute/10)===Math.floor(time/10)).length;
+ $('density').textContent=count?count+' 条 / 10 分钟':'这十分钟无记录';
  $('hint').textContent=guide?chapter(time):time<145?(innerWidth<700?'轻触光点翻看记忆 · 双指缩放':'点击光点翻看记忆 · 拖动旋转 · 滚轮缩放'):
   (innerWidth<700?'轻触湖岸探照，再点涟漪查看记忆':'移动微光扫过湖岸 · 点击涟漪，找回暗处的记忆');
  ticks.forEach(b=>{b.classList.toggle('active',+b.dataset.t===time);b.setAttribute('aria-pressed',String(+b.dataset.t===time))});
@@ -890,9 +1204,12 @@ function closePanels(restore=true){
 }
 function showMemory(index){
  stopGuide();
- const [src,title,when,stage,description]=memories[index];
+ const [src,title,,stage,description]=memories[index];
  auto(false);closePanels(false);selected=index;
- $('stamp').textContent=stage+'　/　'+when;
+ $('stamp').textContent=stage+'　/　'+photoTime(index);
+ const sample={0:1,7:6,9:9}[index];
+ $('capturedLevel').hidden=sample===undefined;
+ if(sample!==undefined)$('capturedLevel').textContent='视频平均电平　'+levelText(records[sample][1])+' dBFS';
  $('subject').textContent=title;$('description').textContent=description;
  // 每次用新的图像元素。迟到的下载和解码结果不能改写下一张卡片。
  const photo=new Image(),enlarge=$('enlarge');
@@ -913,11 +1230,20 @@ function showMemory(index){
  world.focus(index)
 }
 $('enlarge').onclick=()=>{
+ openPhoto($('photo').src,$('photo').alt)
+};
+function openPhoto(preview,title){
  const box=$('lightbox'),img=new Image();
- img.alt=$('photo').alt;img.src=$('photo').src;
+ img.alt=title;
+ img.src=preview;const full=new Image();
+ full.onload=()=>{if(box.open&&img.isConnected)img.src=full.src};
+ full.src=preview.replace('.webp','.jpg');
  box.querySelector('img').replaceWith(img);box.showModal()
 };
 $('lightbox').onclick=()=>$('lightbox').close();
+document.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{
+ const [src,title]=memories[+b.dataset.pic];openPhoto(src,title)
+});
 document.querySelectorAll('.panel .close').forEach(b=>b.onclick=()=>closePanels());
 $('info').onclick=()=>{
  requestGuide=false;stopGuide();auto(false);
@@ -931,8 +1257,9 @@ $('about').addEventListener('click',e=>{
 $('reset').onclick=()=>{stopGuide();closePanels(false);world?.reset();if(ancient)$('history').hidden=false};
 function setEra(past,scripted=false){
  ancient=past;auto(false);closePanels(false);body.classList.toggle('ancient',past);
+ $('caption').textContent='后湖　夜间严禁点灯';body.classList.remove('coda');
  $('notice').classList.remove('show');
- $('era').setAttribute('aria-pressed',String(past));$('eraText').textContent=past?'返回 2026 · 亮灯留影':'回到 1381 · 洪武后湖';
+ $('era').setAttribute('aria-pressed',String(past));$('eraText').textContent=past?'返回 2026 · 亮灯留痕':'回到 1381 · 洪武后湖';
  $('era').setAttribute('aria-label',$('eraText').textContent);
  $('history').hidden=!past;world?.clearBeam();if(!scripted)world?.reset();mix()
 }
@@ -953,13 +1280,13 @@ $('brand').onclick=()=>{
 const shots=[
  // 入画秒数，退场秒数，记忆索引，画面题签，短旁白
  [1.6,6.5,2,'西岸城市倒影','天还没有黑透，高楼的灯已经在湖里亮了。'],
- [7.4,12.5,3,'台城明城墙','把手机横过来，六百年的城墙就成了一道金线。'],
+ [7.1,13.05,1,'同一晚，只差四分钟','码头没有人入镜。四分钟后，柳树下的人从灯光里走来。'],
  [13.4,18.7,8,'光暗刀口','同一张照片，左边能数清叶片，右边看不见湖岸。'],
  [20.4,24.8,0,'玄武门入口','三孔城门下，人群还在往灯光里走。'],
  [25.5,30.3,5,'闭园前三分钟','树影后面的拱桥还亮着，桥上只剩两三个人。'],
  [33.2,38.4,11,'环湖路暗处栏杆','五洲闭园了。沿着栏杆，仍可以走完这一圈南京。']
 ];
-const timeScore=[[0,0],[3.5,0],[8.5,51],[11.8,55],[14.8,59],[16.4,77],[18.4,99],[21.4,149],[24.3,152],[26.8,157],[29.8,158],[31.4,160],[33.4,161],[37.5,175],[39.4,175]];
+const timeScore=[[0,0],[3.5,0],[8.5,48],[11.8,52],[14.8,59],[16.4,77],[18.4,99],[21.4,149],[24.3,152],[26.8,157],[29.8,158],[31.4,160],[33.4,161],[37.5,175],[39.4,175]];
 function scoreAt(seconds){
  for(let i=1;i<timeScore.length;i++){
   const [end,to]=timeScore[i],[start,from]=timeScore[i-1];
@@ -968,11 +1295,11 @@ function scoreAt(seconds){
  return 175
 }
 function chapter(value){
- return value<48?'入夜留痕　·　湖面先收下了灯光':value<59?'城墙繁华　·　台城在相册里亮起':value<145?'光暗之间　·　镜头停在哪里':value<160?'闭园退潮　·　桥上的人渐渐散了':'暗处无痕　·　环湖路仍然开放'
+ return value<48?'湖面先收下了灯光':value<59?'同一晚，湖岸有两种光线':value<145?'光暗之间，镜头停在哪里？':value<157?'灯还亮着，人群正在散去':value<160?'离闭园还有几分钟':'五洲闭园，环湖路仍然开放'
 }
 const filmFrames=new Map();
 function loadStills(){
- for(const [,,i,title] of shots){
+ for(const [,,i,title] of [...shots,[0,0,10,memories[10][1]]]){
   if(filmFrames.has(i))continue;
   const img=new Image();img.alt=title;img.decoding='async';
   img.onload=()=>img.classList.toggle('portrait',img.naturalHeight>img.naturalWidth);
@@ -1002,6 +1329,9 @@ function stopGuide(finished=false){
  $('guideStill').hidden=true;$('filmImage').replaceChildren();
  $('notice').classList.remove('show');
  if(!finished&&ancient)$('history').hidden=true;
+ if(finished&&ancient){
+  $('caption').textContent='那些没有被照亮的南京，谁会记得？';body.classList.add('coda')
+ }
  setTime(time)
 }
 function advanceFilm(now){
@@ -1014,15 +1344,26 @@ function advanceFilm(now){
   const [a,b,i,title,line]=shot;
   if(i!==guide.index){
    guide.index=i;
-   $('filmImage').replaceChildren(filmFrames.get(i));
-   $('filmStamp').textContent=memories[i][3]+'　/　'+memories[i][2];
+   $('guideStill').classList.toggle('pair',i===1);
+   if(i===1){
+    const pair=[10,1].map(n=>{
+     const pane=document.createElement('div'),label=document.createElement('span');
+     label.textContent=memories[n][2]+'　'+(n===10?'空船码头':'绿柳步道');
+     pane.append(filmFrames.get(n),label);return pane
+    });
+    $('filmImage').replaceChildren(...pair);
+    $('filmStamp').textContent='拍摄于 09.19';
+   }else{
+    $('filmImage').replaceChildren(filmFrames.get(i));
+    $('filmStamp').textContent=memories[i][3]+'　/　'+photoTime(i);
+   }
    $('filmTitle').textContent=title;$('filmLine').textContent=line;
    $('guideStill').hidden=false
   }
   const weight=guide.weight=smooth(a,a+.75,s)*(1-smooth(b-.76,b,s));
   $('guideStill').style.opacity=weight;
   $('guideStill').style.translate=still?'none':(1-weight)*12+'px 0';
-  filmFrames.get(i).style.transform='scale('+(still?1:1+.042*clamp((s-a)/(b-a)))+')'
+  filmFrames.get(i).style.transform='scale('+(still||i===1?1:1+.042*clamp((s-a)/(b-a)))+')'
  }else{
   $('guideStill').hidden=true;guide.index=-1;guide.weight=0
  }
@@ -1142,7 +1483,7 @@ function model(T,{OrbitControls}){
  }));
  water.rotation.x=-PI/2;scene.add(water);
  // 按光源合批，减少成千上万次单独绘制。
- const terrain=[],walls=[],arches=[],lanterns=[],coast=[],ring=[],gold=[],cityTrim=[],inkLines=[],parapet=[],glassRibs=[];
+ const terrain=[],walls=[],gateMasonry=[],oldWall=[],arches=[],lanterns=[],coast=[],ring=[],gold=[],cityTrim=[],inkLines=[],parapet=[],glassRibs=[];
  const C=hex=>new T.Color(hex);
  function tri(batch,a,b,c,color){
   batch.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,color.r,color.g,color.b)
@@ -1460,21 +1801,21 @@ function model(T,{OrbitControls}){
  }
  for(let i=1;i<wallPath.length;i++){
   const p=wallPath[i-1].clone().lerp(wallPath[i],.5);
-  if(p.distanceTo(gate)<.73)continue;
+  const sectionMesh=p.distanceTo(gate)<.73?oldWall:walls;
   const A=(k,h)=>section(i-1,k,h),B=(k,h)=>section(i,k,h);
-  quad(walls,A(-.107),A(.107),B(.107),B(-.107),C(0x39373b));
+  quad(sectionMesh,A(-.107),A(.107),B(.107),B(-.107),C(0x39373b));
   for(const j of [-1,1]){
-   quad(walls,A(.107*j),B(.107*j),B(.135*j,-.46),A(.135*j,-.46),C(0x474143));
+   quad(sectionMesh,A(.107*j),B(.107*j),B(.135*j,-.46),A(.135*j,-.46),C(0x474143));
    const lightA=A(.109*j,-.018),lightB=B(.109*j,-.018);
-   segment(parapet,lightA,lightB);
-   if(i%4===0)wallLamps.add(A(.134*j,-.082),0xffb562,.165);
+   if(sectionMesh===walls)segment(parapet,lightA,lightB);
+   if(sectionMesh===walls&&i%4===0)wallLamps.add(A(.134*j,-.082),0xffb562,.165);
    if(i%3!==0){
     const a=j*.105,b=j*.048;
-    quad(walls,A(a),A(a,.073),B(a,.073),B(a),C(0x625745));
-    quad(walls,A(b),A(b,.073),B(b,.073),B(b),C(0x3b3637));
-    quad(walls,A(a,.073),A(b,.073),B(b,.073),B(a,.073),C(0x8c7656));
-    if(i%3===1)quad(walls,A(a),A(a,.073),A(b,.073),A(b),C(0x574838));
-    if(i%3===2)quad(walls,B(a),B(a,.073),B(b,.073),B(b),C(0x574838))
+    quad(sectionMesh,A(a),A(a,.073),B(a,.073),B(a),C(0x625745));
+    quad(sectionMesh,A(b),A(b,.073),B(b,.073),B(b),C(0x3b3637));
+    quad(sectionMesh,A(a,.073),A(b,.073),B(b,.073),B(a,.073),C(0x8c7656));
+    if(i%3===1)quad(sectionMesh,A(a),A(a,.073),A(b,.073),A(b),C(0x574838));
+    if(i%3===2)quad(sectionMesh,B(a),B(a,.073),B(b,.073),B(b),C(0x574838))
    }
   }
   if(i%3===0&&p.distanceTo(gate)>1.72)for(let j=0;j<4;j++)
@@ -1532,21 +1873,21 @@ function model(T,{OrbitControls}){
    const x=i=>center-.25+i/52, arch=x=>Math.abs(x-center)>rad?0:.22+Math.sqrt(Math.max(0,rad*rad-(x-center)**2));
    const l=x(i),r=x(i+1);
    for(let k of [-.196,.196]){
-    quad(walls,local(l,arch(l),k),local(r,arch(r),k),local(r,.64,k),local(l,.64,k),C(0x876746));
+    quad(gateMasonry,local(l,arch(l),k),local(r,arch(r),k),local(r,.64,k),local(l,.64,k),C(0x876746));
     segment(cityTrim,local(l,arch(l),k),local(r,arch(r),k));
    }
-   quad(walls,local(l,arch(l),-.196),local(l,arch(l),.196),local(r,arch(r),.196),local(r,arch(r),-.196),C(0x4f3826))
+   quad(gateMasonry,local(l,arch(l),-.196),local(l,arch(l),.196),local(r,arch(r),.196),local(r,arch(r),-.196),C(0x4f3826))
   }
   for(let k of [-.20,.20])for(let jamb of [-1,1])wallLamps.add(local(center+jamb*(rad-.025),.057,k),0xffbb5a,.34)
  }
- box(walls,gate.x,.80,gate.z,1.58,.06,.47,C(0xb29161),slope);
- box(walls,gate.x,.85,gate.z,1.18,.3,.36,C(0x743d27),slope);
+ box(gateMasonry,gate.x,.80,gate.z,1.58,.06,.47,C(0xb29161),slope);
+ box(gateMasonry,gate.x,.85,gate.z,1.18,.3,.36,C(0x743d27),slope);
  for(let i=-5;i<=5;i++)for(let k of [-.19,.19]){
   const p=local(i*.103,.728,k);box(arches,p.x,p.y,p.z,.055,.164,.013,C(0xffce74),slope)
  }
  for(let k of [-1,1])for(let i=-16;i<16;i++){
   const e=n=>local(n*.05,.961+.108*(n/16)**4,k*.37),top=n=>local(n*.027,1.21,0);
-  quad(walls,e(i),e(i+1),top(i+1),top(i),C(0x1f2d38));segment(cityTrim,e(i),e(i+1));
+  quad(gateMasonry,e(i),e(i+1),top(i+1),top(i),C(0x1f2d38));segment(cityTrim,e(i),e(i+1));
   if(i%4===0)wallLamps.add(e(i),0xffce6c,.215)
  }
  // 用同一批三角面绘制各层建筑。幕墙的坐标沿立面展开，退台前后共享楼层线。
@@ -1798,11 +2139,11 @@ function model(T,{OrbitControls}){
  for(let s of sparkSets)particles(s);
  // 修补歇山顶两端的山花，补齐檐下柱网、脊线。
  for(const j of [-1,1]){
-  tri(walls,local(j*.8,1.069,-.37),local(j*.8,1.069,.37),local(j*.432,1.21,0),C(0x273442));
+  tri(gateMasonry,local(j*.8,1.069,-.37),local(j*.8,1.069,.37),local(j*.432,1.21,0),C(0x273442));
   segment(cityTrim,local(j*.8,1.069,-.37),local(j*.8,1.069,.37));
   for(let i=-6;i<=6;i++){
    const p=local(.096*i,.676,j*.219);
-   box(walls,p.x,p.y,p.z,.025,.305,.024,C(0x6b2d21),slope)
+   box(gateMasonry,p.x,p.y,p.z,.025,.305,.024,C(0x6b2d21),slope)
   }
  }
  segment(cityTrim,local(-.46,1.21,0),local(.46,1.21,0));
@@ -1832,6 +2173,8 @@ function model(T,{OrbitControls}){
  const parkBuildings=mesh(terrain),forestMesh=makeGrove(),rampart=mesh(walls);
  parkBuildings.material.transparent=true;
  // 按世界坐标拼接城砖，让连续墙体在近景中保留砖缝与岁月形成的色差。
+ const gateway=mesh(gateMasonry),unbroken=mesh(oldWall);
+ gateway.material=unbroken.material=rampart.material;
  rampart.material.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec3 wallPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwallPos=position;');
   shader.fragmentShader='varying vec3 wallPos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
@@ -1901,7 +2244,7 @@ function model(T,{OrbitControls}){
  labels.at(-1).div.innerHTML='<span>明后湖黄册库<span class="sep"> · </span><span class="rooms">900 余间国家档案馆</span></span>';
  const stone=boundaryStones.reduce((a,b)=>b.x-b.z>a.x-a.z?b:a);
  tag('36 块后湖界石',stone.x,.34,stone.z,'past');
- labelAt('台城明城墙',1209,886,.83,'place');
+ labelAt('台城明城墙',1197,826,.74,'place');
  const fieldSites=[[864,605],[981,551],[926,376],[1127,856],[1036,691],[1142,431],[1001,459],[1166,736],[1308,555],[1436,720],[930,636],[1439,860]];
  memories.forEach((m,i)=>{[m[5],m[6]]=XY(...fieldSites[i])});
  const markers=memories.map((record,i)=>{
@@ -1955,6 +2298,11 @@ function model(T,{OrbitControls}){
   const target=ancient?v(bottom?.46:-3.65-2.95*compact,.32,bottom?3.6:.32):v(.54,.19,1.18);
   const a=ancient?(bottom?.94:.606):(narrow?.94:.509);
   const d=dist*(ancient?(bottom?1.06:1.24+.21*compact):1.018);
+  if(narrow&&!ancient){
+   const yaw=2.02,range=Math.max(35,23.5/(w/h));
+   target.set(.85,.12,1.19);
+   return [target.clone().add(v(Math.sin(yaw)*Math.cos(a),Math.sin(a),Math.cos(yaw)*Math.cos(a)).multiplyScalar(range)),target]
+  }
   return [target.clone().add(v(0,Math.sin(a)*d,Math.cos(a)*d)),target]
  }
  function reset(now=false){
@@ -1971,9 +2319,9 @@ function model(T,{OrbitControls}){
   }
   const p=markers[i].p.clone(),dir=camera.position.clone().sub(controls.target).normalize(),right=v().crossVectors(v(0,1,0),dir).normalize();
   if(i===0){dir.set(-.11,.47,-.9).normalize();right.crossVectors(v(0,1,0),dir).normalize()}
-  const target=p.clone().addScaledVector(right,w<700?0:Math.min(1.46,w/h*.92));
-  if(w<700)target.y-=1.15;
-  const eye=target.clone().addScaledVector(dir,Math.max(i===0?5.97:6.3,4.9*h/w));
+  const target=p.clone().addScaledVector(right,w<700?0:Math.min(2.2,w/h*1.16));
+  if(w<=700)target.y-=1.9;
+  const eye=target.clone().addScaledVector(dir,Math.max(i===0?9.5:9,4.9*h/w));
   glide(eye,target,1050)
  }
  function returnView(){if(saved)glide(...saved,900);saved=null}
@@ -1996,16 +2344,16 @@ function model(T,{OrbitControls}){
   // 秒、取景点、视距系数、俯角、方位角。通过球坐标过渡，镜头不会潜入湖面。
   const keyframes=[
    [0,look,first.radius,PI/2-first.phi,first.theta],
-   [1.6,base,dist*1.02,finalAngle,-.065],
+   [1.6,base,dist*(narrow?.78:1.02),finalAngle,narrow?1.65:-.065],
    [5.2,2,.862,.258,-.40],[6.5,2,.853,.25,-.412],
-   [9.3,3,.54,.45,.10],[12.1,3,.51,.43,.18],
+   [8.6,10,.69,.52,.10],[12.2,1,.68,.51,.18],
    [15.3,8,.57,.53,.26],[18.3,8,.62,.56,.20],
    [21.7,0,.50,.36,-.22],[24.2,0,.52,.38,-.26],
    [27.2,5,.48,.56,-.18],[29.6,5,.51,.61,-.12],
-   [31.5,base,dist*1.005,finalAngle,.01],
-   [33,base,dist*1.01,finalAngle,.03],
+   [31.5,base,dist*(narrow?.78:1.005),finalAngle,narrow?1.53:.01],
+   [33,base,dist*(narrow?.78:1.01),finalAngle,narrow?1.52:.03],
    [35.6,11,.58,.51,.19],[37.5,11,.60,.53,.17],
-   [39.4,base,dist*1.01,finalAngle,.05],
+   [39.4,base,dist*(narrow?.87:1.01),finalAngle,narrow?1.1:.05],
    [42.9,master[1],master[0].distanceTo(master[1]),bottomCard()?.94:.606,0]
   ];
   function pose([at,ref,r,a,az]){
@@ -2014,7 +2362,7 @@ function model(T,{OrbitControls}){
     r=Math.max(narrow?13:8.5,r*dist);
     p=markers[ref].p.clone();
     if(ref===2&&!narrow)p.set(.76,.68,-2.4);
-    if(narrow){a=Math.max(.71,a);p.y-=r*.061}
+    if(narrow){a=Math.max(.71,a);p.y-=r*.069;az=1.49+az*.55}
     else if(ref!==2)p.addScaledVector(v(Math.cos(az),0,-Math.sin(az)),r*Math.min(.19,w/h*.12))
    }else p=ref;
    return {p,r,a,az}
@@ -2104,7 +2452,7 @@ function model(T,{OrbitControls}){
    const nearby=illuminating&&(Math.hypot(hit.x-m.p.x,hit.z-m.p.z)<(w<700?1.72:1.14)||
     Math.hypot((pixel.x-cursor.x)*w,(pixel.y-cursor.y)*h)<(w<700?80:104));
    // 亮时只展出灯下和临界样本。进入暗处后，手中的微光能找回所有影像。
-   const show=!ancient&&fold<.2&&selected<0&&(guide?(i===guide.index||(!seek&&i<8)):(seek?nearby:i<8));
+   const show=!ancient&&fold<.2&&selected<0&&(guide?(i===guide.index||guide.index===1&&i===10||(!seek&&i<8)):(seek?nearby:i<8));
    m.div.classList.toggle('current',!!guide&&i===guide.index);
    m.div.classList.toggle('seek',seek);project(m,show,true)
   }
@@ -2113,7 +2461,7 @@ function model(T,{OrbitControls}){
    let show=ancient?item.kind==='past'&&fold>.45:item.kind!=='past'&&fold<.5;
    if(selected>=0||(!ancient&&seek&&i<5&&pointing&&hit.distanceTo(item.p)<1.45))show=false;
    if(w/h<.86&&!ancient&&(i===5||i===9))show=false;
-   if(w/h<.86&&i===6)item.p.y=1.64;else if(i===6)item.p.y=.26;
+   if(w/h<.86&&i===6)item.p.y=2.1;else if(i===6)item.p.y=.26;
    item.div.style.opacity=ancient?1:time>=160&&i<5?.4:1;
    project(item,show)
   }
@@ -2137,6 +2485,7 @@ function model(T,{OrbitControls}){
   const visibleSkyline=skylineFade>.005;
   for(const obj of [buildings,terraces,wick,...ranges])obj.visible=visibleSkyline;
   const cityPower=skylineFade*intensity;
+  gateway.visible=fold<.5;unbroken.visible=!gateway.visible;
   gates.visible=present>.008;gates.material.opacity=street;
   terraces.material.opacity=skylineFade;wick.material.opacity=.95*cityPower;
   roadside.material.opacity=.58*cityPower;lip.material.opacity=.48*cityPower;
@@ -2189,7 +2538,11 @@ function model(T,{OrbitControls}){
  }
  function begin(){
   reset(true);const [eye,look]=home();
-  if(!still){camera.position.set(-1.1,dist*.23,dist*.82);controls.target.set(0,1,-.7);glide(eye,look,2100)}
+  if(!still){
+   if(w/h<.86)camera.position.copy(eye).sub(look).applyAxisAngle(v(0,1,0),-.23).multiplyScalar(1.13).add(look);
+   else{camera.position.set(-1.1,dist*.23,dist*.82);controls.target.set(0,1,-.7)}
+   glide(eye,look,2100)
+  }
   last=performance.now();if(!active){active=true;frame(last)}
  }
  return {begin,clearBeam,reset,focus,returnView,release,startFilm}
