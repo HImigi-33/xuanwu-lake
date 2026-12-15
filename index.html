@@ -31,7 +31,7 @@ svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-wi
 #viewport{touch-action:none;cursor:grab}
 #viewport:active{cursor:grabbing}
 .wash{pointer-events:none;background:linear-gradient(#040915ba,transparent 21%,transparent 72%,#030611e8),radial-gradient(ellipse at center,transparent 46%,#0105106b 100%)}
-#cover{z-index:5;transition:opacity 1.1s,visibility 1.1s;isolation:isolate;background:#07111f}
+#cover{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;z-index:5;transition:opacity 1.1s,visibility 1.1s;isolation:isolate;background:#07111f}
 .inside #cover{opacity:0;pointer-events:none;visibility:hidden}
 #painting{z-index:-2}
 #cover:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03091688 0%,#040c1880 20%,transparent 64%),linear-gradient(0deg,#020814bb,transparent 22%,transparent 85%,#03091759);pointer-events:none}
@@ -144,7 +144,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 .ancient #timeline,.ancient #hud{display:none}
 .ancient .actions{bottom:var(--top)}
 #caption{display:none;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);color:var(--gold);font:18px var(--serif);letter-spacing:.24em;white-space:nowrap}
-.ancient #caption{display:block}
+.ancient:not(.guiding) #caption{display:block}
 @media(max-width:980px){
  .intro{left:var(--pad)}
  #timeline{width:88%}
@@ -227,7 +227,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #progressArc{stroke-dasharray:1;stroke-dashoffset:1;stroke-width:2.2;transform:rotate(-90deg);transform-origin:center}
 .guiding #guide circle:first-child{opacity:.3}
 .guiding #guide{color:var(--gold);font-variant-numeric:tabular-nums}
-.guiding #hint{font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:#f4dbb3}
+.guiding #hint{width:fit-content;margin-inline:auto;padding:3px 14px;background:#030914cc;border-radius:5px;font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:#f4dbb3}
 .guiding .actions,.guiding .label:not(.past){opacity:0!important;visibility:hidden}
 .guiding .marker:not(.current){opacity:.16;pointer-events:none}
 .guiding .marker.current{pointer-events:none}
@@ -240,13 +240,13 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #guideStill figcaption{padding:19px 24px 22px}
 #guideStill h2{font:normal clamp(20px,1.7vw,28px)/1.5 var(--serif);letter-spacing:.08em;margin:7px 0}
 #guideStill p{color:#d5dce4;font-size:15px;line-height:1.7;text-wrap:pretty}
-#about{padding:0;width:min(880px,92vw);max-width:96vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;color:var(--paper);background:#0a1320;border:1px solid #e5cb9544;box-shadow:0 24px 110px #000b;border-radius:12px;scrollbar-width:thin}
+#about{scroll-padding-top:54px;padding:0;width:min(880px,92vw);max-width:96vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;color:var(--paper);background:#0a1320;border:1px solid #e5cb9544;box-shadow:0 24px 110px #000b;border-radius:12px;scrollbar-width:thin}
 #about[open]{animation:unfold .4s ease-out}
 #about::backdrop{background:#020611b5;backdrop-filter:blur(9px)}
-#about form{position:sticky;top:0;height:0;z-index:2}
-#about .close{right:17px;top:16px}
+#about form{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:4px 12px 4px 40px;background:#0a1320;border-bottom:1px solid var(--line)}
+#about .close{position:static;width:44px;height:44px;flex-shrink:0}
 #about .close:focus:not(:focus-visible){outline:none}
-.archiveHead{padding:27px 40px 23px;background:linear-gradient(90deg,#09111f 6%,#09111fe8 37%,transparent 97%),linear-gradient(0deg,#0a1320,transparent 55%),url('./assets/m05_wall_boat.webp') right 42% / 64% auto no-repeat}
+.archiveHead{padding:12px 40px 23px;background:linear-gradient(90deg,#09111f 6%,#09111fe8 37%,transparent 97%),linear-gradient(0deg,#0a1320,transparent 55%),url('./assets/m05_wall_boat.webp') right 42% / 64% auto no-repeat}
 .archiveHead h2{font:normal clamp(25px,3.2vw,36px)/1.45 var(--serif);margin:9px 0 6px;letter-spacing:.1em}
 .archiveHead p{font-size:13px;letter-spacing:.09em;color:#bfcad3}
 .archiveBody{display:grid;grid-template-columns:1fr 1fr;padding:7px 40px 23px;gap:34px}
@@ -304,8 +304,9 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  #guideStill p{font-size:12px;line-height:1.6}
  #filmStamp{font-size:10px;letter-spacing:.04em}
  #about{width:94vw;max-height:91dvh}
- .archiveHead{padding:24px 21px 18px;background-size:cover,cover,auto 100%}
- .archiveHead h2{font-size:24px}.archiveHead p,.archiveHead .phase{font-size:11px;letter-spacing:.025em}
+ #about form{padding:2px 6px 2px 21px}
+ .archiveHead{padding:9px 21px 18px;background-size:cover,cover,auto 100%}
+ .archiveHead h2{font-size:24px}.archiveHead p,#about form .phase{font-size:11px;letter-spacing:.025em}
  .archiveBody{display:block;padding:9px 21px 18px}
  .archiveBody h3{font-size:19px}
  .process li{grid-template-columns:39px 1fr}
@@ -330,19 +331,23 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 #hud dd{font-variant-numeric:tabular-nums}
 #hud dt,#hud dd{font-size:13px}
 #db{font-size:12px;color:#e3ddcc}
+#db.empty{opacity:.4}
 .label.place{background:radial-gradient(ellipse farthest-side at 50% 24%,#020815d9 28%,transparent 100%);padding:1px 10px 0;color:#ede2c8}
 #capturedLevel{margin-top:14px;font-size:12px;color:#c4b697}
-#beamHint{font:14px var(--serif);letter-spacing:.16em;color:#d4c8ae;transition:opacity .9s;text-shadow:0 1px 6px #000}
+#beamHint{position:absolute;right:var(--pad);bottom:var(--top);pointer-events:none;font:14px var(--serif);letter-spacing:.16em;color:#d4c8ae;transition:opacity .9s;text-shadow:0 1px 6px #000}
 #beamHint.found{opacity:0}
 #about .listening{border-top:1px solid var(--line);margin:0 40px;padding:20px 0;color:#c9d4dc;font-size:14px;line-height:1.85}
 .listening h3{font:21px/1.5 var(--serif);color:#f7f0dd;letter-spacing:.08em;margin:0 0 9px}
-#samples{display:flex;height:100px;margin-top:12px;background:repeating-linear-gradient(to top,#ffffff12 0 1px,transparent 1px 25%)}
+.levelChart{position:relative;margin:16px 0 0 35px}
+.levelChart .tick{position:absolute;left:0;right:0;bottom:var(--level);height:1px;background:#c4d8ea38;pointer-events:none}
+.tick span{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font:12px/1.2 monospace;color:#b8c8da}
+#samples{display:flex;height:120px}
 #samples button{flex:1;position:relative}
 #samples button:after{content:'';position:absolute;bottom:0;width:clamp(6px,1vw,14px);left:50%;transform:translateX(-50%);height:var(--level);background:#7596ad}
 #samples button[aria-pressed=true]:after{background:var(--gold);box-shadow:0 0 13px #efcc8d35}
 #samples button:focus-visible{outline-offset:-2px}
 #sampleRead{display:block;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums;margin:7px 0}
-.axis{display:flex;justify-content:space-between;color:#9fb0c2;font-size:11px}
+.axis{margin:7px 0 0 35px;display:flex;justify-content:space-between;color:#9fb0c2;font-size:11px}
 .listening details{font-size:13px;color:#b2c0cc}
 .listening summary{cursor:pointer}
 #sampleList{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));padding-left:20px;font:13px/2 monospace}
@@ -376,7 +381,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  #guideStill.pair figcaption{padding:9px 14px 11px}
  body:has(#detail:not([hidden])) #timeline,body:has(#detail:not([hidden])) #hud{visibility:hidden}
  #detail{max-height:57%}
- #beamHint{display:none}
+ #beamHint{left:var(--pad);bottom:auto;top:45%;font-size:12px;letter-spacing:.08em;color:#f2dfbf;text-shadow:0 1px 4px #020814,0 0 10px #020814}
  .intro{bottom:14.6%}
  .quote{margin:13px 0 20px;line-height:1.68}
 }
@@ -385,7 +390,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  #ticks button{flex-direction:column;gap:1px;font-size:10px;min-height:37px}
  #ticks button:before{bottom:calc(100% + 12px)}
  #hud .timeTitle{display:none}
- #beamHint{display:none}
+ #beamHint{left:auto;top:auto;bottom:var(--top);font-size:11px;letter-spacing:.06em}
  #guideStill.pair{width:43%;top:45%;left:auto;right:3%}
  .pair #filmImage span{font-size:10px}
  .intro{bottom:auto}
@@ -426,8 +431,10 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 .traceNote{font-size:12px;color:#b2c0cc}
 .coda #caption{animation:finalLine 1.5s both;letter-spacing:.14em}
 @keyframes finalLine{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){
+ .ancient.coda:has(#history:not([hidden])) #caption{display:block;bottom:auto;top:max(72px,16%);font-size:clamp(12px,3.5vw,17px);letter-spacing:.06em}
+}
 @media(max-width:700px) and (orientation:portrait){
- .ancient.coda:has(#history:not([hidden])) #caption{display:block;bottom:auto;top:16%;font-size:clamp(12px,3.5vw,17px);letter-spacing:.06em}
  #hud dl{grid-template-columns:max-content max-content}
 }
 @media(max-width:365px) and (orientation:portrait){
@@ -478,7 +485,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  <div id="labels"></div>
  <section id="hud" aria-label="田野观测">
   <div class="timeTitle">夜游时间</div><div id="clock">19:20</div>
-  <dl><dt>相册留痕</dt><dd id="density">10 条 / 10 分钟</dd><dt id="recordLabel">录音电平</dt><dd id="db">无采样</dd></dl>
+  <dl><dt>相册留痕</dt><dd id="density">10 条 / 10 分钟</dd><dt id="recordLabel">录音电平</dt><dd id="db" class="empty">该分钟无采样</dd></dl>
  </section>
  <div class="actions">
   <button class="round" id="reset" aria-label="复位视角" title="复位视角"><svg><use href="#home"/></svg></button>
@@ -523,12 +530,14 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <span class="tip"><svg viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 12h4v9H5q-2 0-2-2zm18 0h-4v9h2q2 0 2-2z"/></svg>建议开启声音</span>
   </div>
  </div>
- <footer class="credits"><div><b>许航源　孙浩钧</b><span></span>南京大学 · 课程期末项目</div><div id="beamHint">移动微光，看看暗处还有谁</div></footer>
+ <footer class="credits"><div><b>许航源　孙浩钧</b><span></span>南京大学 · 课程期末项目</div></footer>
+ <div id="beamHint">移动微光，看看暗处还有谁</div>
 </section>
 <dialog id="about" aria-labelledby="archiveTitle">
- <form method="dialog"><button class="close round" aria-label="关闭田野档案" autofocus><svg><use href="#cross"/></svg></button></form>
- <div class="archiveHead">
+ <form method="dialog">
   <div class="phase">记住南京　 /　南京大学课程期末项目</div>
+  <button class="close round" aria-label="关闭田野档案" autofocus><svg><use href="#cross"/></svg></button></form>
+ <div class="archiveHead">
   <h2 id="archiveTitle">田野档案与项目说明</h2>
   <p>《被灯光筛选的记忆》　许航源 · 孙浩钧</p>
  </div>
@@ -564,16 +573,18 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
  </section>
  <section class="listening" aria-labelledby="pairHead">
   <h3 id="pairHead">同一晚，只差四分钟</h3>
-  <p>9 月 19 日。先拍到空船，再拍到人群。两处离闭园都还早。</p>
+  <p>9 月 19 日，离闭园还有近两小时。码头已经停运，柳树下的步道仍有人经过。单凭这两张照片，很难说码头的冷清有多少与光线有关。</p>
   <div class="albumPair">
    <button data-pic="10"><img loading="lazy" src="./assets/m10_empty_boats.webp" alt="暗岸边停放的小船"><span>20:08　空船码头</span></button>
    <button data-pic="1"><img loading="lazy" src="./assets/m02_walkway_crowd.webp" alt="柳树灯光下走过的人群"><span>20:12　绿柳步道</span></button>
   </div>
  </section>
  <section class="listening" aria-labelledby="soundHead">
-  <h3 id="soundHead">临近闭园，声音又大了</h3>
-  <p>8 月 25 日，21:55 的两段录音都低于 −36 dBFS。到了 21:57，另一段的平均电平回到 −23.6 dBFS。沿湖走过不同的地方，声音几次起落。</p>
-  <div id="samples" role="group" aria-label="按拍摄先后排列的十三段视频，选择查看平均录音电平"></div>
+  <h3 id="soundHead">十三段录音里的几次起落</h3>
+  <p>8 月 25 日，21:55 的两段录音都低于 −36 dBFS。到了 21:57，另一段的平均电平回到 −23.6 dBFS。21:59 的一段又降到 −30.6 dBFS。录音地点不同，单凭这几段录音，无法判断整个湖区是否变得更嘈杂。</p>
+  <div class="levelChart">
+   <div id="samples" role="group" aria-label="按拍摄先后排列的十三段视频，选择查看平均录音电平（dBFS）"></div>
+  </div>
   <div class="axis"><span>第 1 段</span><span>按拍摄顺序</span><span>第 13 段</span></div>
   <output id="sampleRead" aria-live="polite"></output>
   <details><summary>查看时间和测量方法</summary><p>时间取自视频文件名或拍摄元数据。每段视频使用 FFmpeg volumedetect 读取第一条音轨的平均电平，单位为 dBFS。各段长度、设备和位置不同，只用于描述这些录音。柱高从 −40 dBFS 起算，横向间距不代表时长。</p><ol id="sampleList"></ol></details>
@@ -637,6 +648,12 @@ const skyline=planCity();
 // 两层同构的南岸剪影。探照时只揭开指针附近的暖色层，不改变远处城市的曝光。
 let bankNight,bankLight;
 const lampPoint={x:-1000,y:-1000,power:0,on:false};
+let lampTimer;
+const touchCover=matchMedia('(pointer:coarse)');
+function beamInstruction(){
+ $('beamHint').textContent=touchCover.matches?'按住画面，看看暗处还有谁':'移动微光，看看暗处还有谁'
+}
+beamInstruction();touchCover.addEventListener('change',beamInstruction);
 function makeBank(lit){
  const layer=document.createElement('canvas');layer.width=W;layer.height=H;
  const c=layer.getContext('2d'),r=random(91925);
@@ -691,17 +708,23 @@ function makeBank(lit){
  for(let j=0;j<3;j++){c.fillStyle=ink;c.fillRect(-98,j*4,191,4);line(-98,j*4,93,j*4,stone,1)}
  function person(x,y,k,lean,hair){
   c.save();c.translate(x,y);c.scale(k,k);c.transform(1,.146,lean,1,0,0);
-  const coat=lit?(hair?'#735745':'#4e504d'):(hair?'#0b121c':'#101c28');
-  const shade=lit?'#302824':'#040c15';
+  let coat=hair?'#0b121c':'#101c28';
+  if(lit){
+   coat=c.createLinearGradient(-22,-60,17,-23);
+   coat.addColorStop(0,hair?'#644536':'#43505b');
+   coat.addColorStop(.37,hair?'#392928':'#222c35');
+   coat.addColorStop(1,'#0d151f')
+  }
+  const shade=lit?'#15161c':'#040c15';
   shape('M-19 -5 Q-23 -14 -19 -27 L-18 -57 Q-19 -68 -9 -71 L-7 -80 L8 -79 L10 -71 Q21 -68 22 -55 L27 -22 L20 -14 L20 -5 Q12 2 -19 -5',coat);
   shape('M-15 -65 Q-22 -64 -24 -50 L-29 -26 Q-30 -22 -35 -18 L-30 -12 Q-21 -15 -17 -26 L-10 -52 M19 -60 L25 -51 Q28 -39 31 -30 L36 -25 L30 -19 L19 -29',coat);
   shape('M-21 -5 Q-25 -11 -18 -31 L-15 -47 L-12 -33 L-10 -32 L-15 -16 Q2 -20 15 -15 L19 -29 L23 -9 L16 0 L-18 0Z',shade);
-  shape('M-11 -78 Q-16 -87 -13 -96 Q-12 -105 -3 -106 Q10 -109 14 -98 L14 -90 L17 -86 L14 -84 L12 -78 L8 -76 L7 -67 L-7 -69Z',lit?'#986c4e':'#0d1420');
+  shape('M-11 -78 Q-16 -87 -13 -96 Q-12 -105 -3 -106 Q10 -109 14 -98 L14 -90 L17 -86 L14 -84 L12 -78 L8 -76 L7 -67 L-7 -69Z',lit?'#654936':'#0d1420');
   shape(hair?'M-14 -89 Q-16 -105 -5 -108 Q9 -111 14 -100 Q17 -91 12 -87 Q11 -74 20 -62 Q12 -57 7 -63 L9 -58 Q-8 -57 -20 -66 Q-11 -76 -14 -89':'M-13 -86 Q-17 -98 -11 -105 Q-3 -112 8 -107 Q14 -104 15 -97 L13 -91 Q11 -94 10 -88 L7 -81 Q-2 -79 -10 -82Z',black);
   if(hair)dot(-11,-102,7,8,black);
   shape('M-14 -94 Q-11 -112 6 -107',null,edge,.85);
   shape('M-27 -34 Q-23 -63 -16 -66 L-9 -70',null,edge,1.05);
-  shape('M-14 -29 Q-9 -23 7 -24 M-10 -36 Q-4 -34 2 -35 M15 -56 L21 -40',null,stone,1.1);
+  shape('M-14 -29 Q-9 -23 7 -24 M-10 -36 Q-4 -34 2 -35 M15 -56 L21 -40',null,lit?'#af8f6d':stone,1.1);
   if(!hair)shape('M-11 -72 Q0 -67 11 -71 L11 -67 L-12 -69Z',stone);
   c.restore()
  }
@@ -721,18 +744,43 @@ function makeBank(lit){
   c.quadraticCurveTo(x+bend*.32+4,y-len*.63,x+2,y);c.fill()
  }
  c.resetTransform();
+ // 暖光下的墨点只在生成岸景时采样，跟随画面而非光束。
+ if(lit)addGrain(c,r,20,Math.floor(cy-240*scale));
  return layer
 }
+function addGrain(c,r,strength,top=0){
+ const data=c.getImageData(0,top,W,H-top),buf=data.data;
+ for(let i=0;i<buf.length;i+=4){
+  if(!buf[i+3])continue;
+  const n=(r()-.5)*strength;
+  buf[i]+=n;buf[i+1]+=n;buf[i+2]+=n
+ }
+ c.putImageData(data,0,top)
+}
 function shine(e){
- if(entered||e.target.closest('button'))return;
+ if(entered||!e.isPrimary||e.target.closest('button'))return;
+ clearTimeout(lampTimer);
  lampPoint.x=e.clientX*W/innerWidth;lampPoint.y=e.clientY*H/innerHeight;
  lampPoint.on=true;
- if(e.clientX/innerWidth>.65&&e.clientY/innerHeight>(mobile?.36:.67))$('beamHint').classList.add('found');
+ if(Math.hypot(lampPoint.x-W*(mobile?.774:.815),lampPoint.y-H*(mobile?.53:.83))<unit*124)$('beamHint').classList.add('found');
  if(still)drawIntro(0,true)
 }
 $('cover').addEventListener('pointermove',shine);
 $('cover').addEventListener('pointerdown',shine);
-$('cover').addEventListener('pointerleave',()=>{lampPoint.on=false;if(still)drawIntro(0,true)});
+function dimLamp(){
+ lampPoint.on=false;
+ if(still&&!entered)drawIntro(0,true)
+}
+function releaseLamp(e){
+ if(!e.isPrimary||!lampPoint.on)return;
+ if(e.pointerType==='mouse'){
+  if(e.type!=='pointerup')dimLamp()
+ }else{
+  clearTimeout(lampTimer);
+  lampTimer=setTimeout(dimLamp,1500)
+ }
+}
+for(const type of ['pointerup','pointercancel','pointerleave'])$('cover').addEventListener(type,releaseLamp);
 function paint(){
  const r=random(8250919),sin=Math.sin,cos=Math.cos;
  const d=Math.min(devicePixelRatio||1,2,2450/innerWidth,Math.sqrt(3300000/(innerWidth*innerHeight)));
@@ -946,9 +994,7 @@ function paint(){
  boat=[W*(mobile?.32:.57),Y+(H-Y)*(mobile?.095:.38)];
  bankNight=makeBank(false);bankLight=makeBank(true);
  // 前景的水墨颗粒
- const data=c.getImageData(0,0,W,H),buf=data.data;
- for(let i=0;i<buf.length;i+=4){let n=(r()-.5)*7;buf[i]+=n;buf[i+1]+=n;buf[i+2]+=n}
- c.putImageData(data,0,0);
+ addGrain(c,r,7);
  dust=Array.from({length:80},()=>[r()*W,r()*H,r(),r()*TAU]);
  drawIntro(performance.now(),true)
 }
@@ -1013,11 +1059,11 @@ const memories=[
  ['./assets/m04_ming_wall.webp','台城明城墙','20:11','亮灯留痕','城墙顶上，灯一盏挨着一盏。树枝挡住了半截墙，水里还能看见整片金色。'],
  ['./assets/m05_wall_boat.webp','城墙与夜游船','19:25','亮灯留痕','岸边的荷叶只剩下一圈黑边。一只亮着蓝灯的船，正从城墙的倒影里经过。'],
  ['./assets/m11_bridge_2157.webp','五洲拱桥','21:57','退潮临界','离闭园还有三分钟。隔着几棵树，桥上只看得见两三个小小的人影。'],
- ['./assets/m07_purple_tree.webp','紫灯树下暗岸','20:10','退潮临界','紫白色的灯打在树冠上。再往下看，才看清岸边坐着的人。'],
+ ['./assets/m07_purple_tree.webp','紫灯树下暗岸','20:10','退潮临界','紫白色的灯照亮了树冠，水面上也有一小片紫光。夹在两片光之间的湖岸，照片里却看不清。'],
  ['./assets/m06_dark_leave.webp','散场的暗处步道','21:53','退潮临界','前面的人沿着步道往外走。头顶的柳条垂下来，远一点的背影就分不清了。'],
  ['./assets/m09_light_cut.webp','光暗刀口','20:19','暗处无痕','左边的叶子，一片片都能数清。往右看，湖面黑了，只剩对岸一小段灯。'],
  ['./assets/m08_quiet_dome.webp','紫金山暗影远岸','21:55','暗处无痕','山和夜空几乎连在一起。远岸亮着一座半圆形的建筑，水上只剩几道短短的光。'],
- ['./assets/m10_empty_boats.webp','停运空船码头','20:08','暗处无痕','一排船停在左边的水面上。镜头里没有人，远处还能看见城里的灯。'],
+ ['./assets/m10_empty_boats.webp','停运空船码头','20:08','暗处无痕','一排空船停在水面上，远处还亮着城里的灯。码头已经停运，这也可能是画面里没有人的原因。'],
  ['./assets/m12_empty_rail.webp','环湖路暗处栏杆','22:00 后','暗处无痕','栏杆顺着湖岸伸进黑暗里。五洲已经闭园，外圈的环湖路还可以继续走。']
 ];
 const dates=['08.25','09.19','08.25','09.19','08.25','08.25','09.19','08.25','09.19','08.25','09.19','08.25'];
@@ -1048,6 +1094,14 @@ for(let day=0;day<2;day++){
  row.append(line);$('trace').append(row)
 }
 $('trace').insertAdjacentHTML('beforeend','<div class="traceAxis"><span>19:20</span><span>20:20</span><span>21:20</span><span>22:30</span></div>');
+// 刻度与柱高共用 −40 至 −16 dBFS 的线性标尺。
+const levelHeight=db=>(db+40)/24*100+'%';
+for(const db of [-40,-30,-20]){
+ const tick=document.createElement('div'),label=document.createElement('span');
+ tick.className='tick';tick.style.setProperty('--level',levelHeight(db));
+ label.textContent='−'+Math.abs(db);tick.append(label);
+ $('samples').before(tick)
+}
 function inspectRecord(i){
  const [stamp,db]=records[i];
  $('sampleRead').textContent='8 月 25 日　'+stamp+'　'+levelText(db)+' dBFS';
@@ -1056,7 +1110,7 @@ function inspectRecord(i){
 records.forEach(([stamp,db],i)=>{
  const b=document.createElement('button'),li=document.createElement('li');
  b.setAttribute('aria-label',li.textContent=stamp+'　'+levelText(db)+' dBFS');
- b.style.setProperty('--level',((40+db)/24*100)+'%');
+ b.style.setProperty('--level',levelHeight(db));
  b.onfocus=b.onclick=b.onpointerenter=()=>inspectRecord(i);
  $('samples').append(b);$('sampleList').append(li)
 });
@@ -1175,6 +1229,7 @@ function setTime(value){
  $('clock').textContent=clock;
  const sample=records.filter(([ts])=>ts.startsWith(clock));
  $('recordLabel').textContent=sample.length?'08.25 录音':'录音电平';
+ $('db').classList.toggle('empty',!sample.length);
  $('db').textContent=sample.length?sample.map(r=>levelText(r[1])).join(' / ')+' dBFS':'该分钟无采样';
  const count=observations.filter(item=>Math.floor(item.minute/10)===Math.floor(time/10)).length;
  $('density').textContent=count?count+' 条 / 10 分钟':'这十分钟无记录';
@@ -1257,7 +1312,7 @@ $('about').addEventListener('click',e=>{
 $('reset').onclick=()=>{stopGuide();closePanels(false);world?.reset();if(ancient)$('history').hidden=false};
 function setEra(past,scripted=false){
  ancient=past;auto(false);closePanels(false);body.classList.toggle('ancient',past);
- $('caption').textContent='后湖　夜间严禁点灯';body.classList.remove('coda');
+ body.classList.remove('coda');
  $('notice').classList.remove('show');
  $('era').setAttribute('aria-pressed',String(past));$('eraText').textContent=past?'返回 2026 · 亮灯留痕':'回到 1381 · 洪武后湖';
  $('era').setAttribute('aria-label',$('eraText').textContent);
@@ -1272,6 +1327,7 @@ addEventListener('keydown',e=>{
 });
 $('brand').onclick=()=>{
  if(!entered)return;
+ $('beamHint').classList.remove('found');
  stopGuide();entered=false;setEra(false);setTime(0);setSound(false);soundChosen=false;
  $('tour').inert=true;$('cover').inert=false;body.classList.remove('inside');
  paint();requestAnimationFrame(coverLoop)
@@ -1280,7 +1336,7 @@ $('brand').onclick=()=>{
 const shots=[
  // 入画秒数，退场秒数，记忆索引，画面题签，短旁白
  [1.6,6.5,2,'西岸城市倒影','天还没有黑透，高楼的灯已经在湖里亮了。'],
- [7.1,13.05,1,'同一晚，只差四分钟','码头没有人入镜。四分钟后，柳树下的人从灯光里走来。'],
+ [7.1,13.05,1,'同一晚，只差四分钟','码头已经停运，船都空着。四分钟后，柳树下有人走过。'],
  [13.4,18.7,8,'光暗刀口','同一张照片，左边能数清叶片，右边看不见湖岸。'],
  [20.4,24.8,0,'玄武门入口','三孔城门下，人群还在往灯光里走。'],
  [25.5,30.3,5,'闭园前三分钟','树影后面的拱桥还亮着，桥上只剩两三个人。'],
@@ -1329,9 +1385,7 @@ function stopGuide(finished=false){
  $('guideStill').hidden=true;$('filmImage').replaceChildren();
  $('notice').classList.remove('show');
  if(!finished&&ancient)$('history').hidden=true;
- if(finished&&ancient){
-  $('caption').textContent='那些没有被照亮的南京，谁会记得？';body.classList.add('coda')
- }
+ if(finished&&ancient)body.classList.add('coda');
  setTime(time)
 }
 function advanceFilm(now){
@@ -2556,7 +2610,7 @@ $('enter').onclick=async()=>{
  waiting=true;if(!soundChosen)setSound(true);
  const loadingText=setTimeout(()=>{if(!entered)notice('正在载入玄武湖五洲…',18000)},500);
  try{
-  world=await prepare();entered=true;$('notice').classList.remove('show');body.classList.add('inside');
+  world=await prepare();entered=true;dimLamp();lampPoint.power=0;$('notice').classList.remove('show');body.classList.add('inside');
   $('cover').inert=true;$('tour').inert=false;world.begin();
   if(requestGuide)startGuide()
  }catch(error){
