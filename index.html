@@ -443,7 +443,8 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year.html" target="_blank" rel="noopener noreferrer">Chinese New Year</a> 和
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year-is-coming.html" target="_blank" rel="noopener noreferrer">Chinese New Year Is Coming</a>，经剪辑、调速和混音。
   曲源 <a href="https://www.free-stock-music.com/" target="_blank" rel="noopener noreferrer">Free Stock Music</a> ·
-  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>。闭园后的风声底噪根据玄武湖现场录音的频谱重建。</p>
+  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>。湖岸底噪根据玄武湖现场录音的频谱重建。</p>
+  <p class="scoreCredit">远处的鸟鸣节选自 Diana Tudor 的<a href="https://commons.wikimedia.org/wiki/File:Common_Blackbird_song_(Turdus_merula).ogg" target="_blank" rel="noopener noreferrer">乌鸫录音</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），经滤波、剪辑和空间混音，作为展览配声使用。</p>
  </footer>
 </dialog>
 <div id="notice" role="status"></div>
@@ -757,10 +758,18 @@ const memories=[
 ];
 let time=0,ancient=false, playing=false,selected=-1,world,loading,waiting=false;
 let guide=null,requestGuide=false;
-// 三轨共用一个音频时钟。灯火和暮色是同长度乐段，第三轨是由湖岸录音重建的环境底噪。
+// 前两轨为同长度乐段，第三轨为湖岸底噪。鸟鸣从进入暗岸的时刻单独计时。
 let soundOn=false,soundChosen=false,audioVersion=0,audioContext,quietTimer;
 const scoreFiles=['./assets/lanterns.mp3','./assets/twilight.mp3','./assets/lakeshore.mp3'];
 const buffers=[],tracks=[];
+const birdFile='./assets/blackbird.mp3';
+let birdBuffer,gettingBirds;
+function prepareBirds(){
+ if(birdBuffer||gettingBirds)return;
+ gettingBirds=loadTrack(birdFile).then(buffer=>{
+  birdBuffer=buffer;mix()
+ }).catch(()=>{gettingBirds=null}) // 鸟鸣未载入时仍能播放主声场。
+}
 async function loadTrack(url){
  const response=await fetch(url);
  if(!response.ok)throw new Error(url);
@@ -772,16 +781,30 @@ function mix(){
  // 先让鼓点退去。临近闭园，最后一点旋律渐弱，22:00 起增益严格为零。
  const turn=smooth(46,76,time),dusk=smooth(79,160,time);
  const music=ancient||time>=160?0:1-dusk;
+ // 只在跨过暗岸边界时启动一次，拖动同一时段不会反复触发。
+ const birds=tracks[3],night=!ancient&&time>=145;
+ if(night&&soundOn&&birdBuffer&&!birds.source){
+  const source=audioContext.createBufferSource();
+  source.buffer=birdBuffer;source.loop=true;source.connect(birds.gain);
+  source.start(at);birds.source=source
+ }else if(!night&&birds.source){
+  birds.source.stop(at+.75);birds.source=null
+ }
  const targets=soundOn?[
   .78*music*(1-turn),
   .62*music*turn,
-  ancient?.42:.16+.70*smooth(57,156,time)
- ]:[0,0,0];
- tracks.forEach(({gain},i)=>{
-  const level=gain.gain,now=level.value;
-  if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(at);
-  else{level.cancelScheduledValues(at);level.setValueAtTime(now,at)}
-  const seconds=!soundOn?.14:ancient?.65:time>=160?.32:.54;
+  ancient?.20:.16+.26*smooth(57,132,time),
+  night?.19:0
+ ]:[0,0,0,0];
+ tracks.forEach((track,i)=>{
+  // 时钟逐分钟更新，同一目标不应反复重置渐变。改向时从当前电平接续。
+  if(track.target===targets[i])return;
+  track.target=targets[i];
+  const level=track.gain.gain,now=level.value;
+  level.cancelScheduledValues(at);
+  level.setValueAtTime(now,at);
+  const retreat=guide&&i===1&&time>99&&time<160;
+  const seconds=!soundOn?.14:ancient?.72:retreat?1.15:time>=160?.45:.60;
   level.linearRampToValueAtTime(targets[i],at+seconds)
  })
 }
@@ -800,18 +823,27 @@ async function setSound(value){
   audioContext??=new (window.AudioContext||window.webkitAudioContext)();
   await audioContext.resume();
   if(version!==audioVersion)return;
+  prepareBirds();
   if(!tracks.length){
    const decoded=await Promise.all(scoreFiles.map((url,i)=>buffers[i]??=loadTrack(url).catch(err=>{
     buffers[i]=null;throw err
    })));
    if(version!==audioVersion)return;
    const start=audioContext.currentTime+.035;
-   decoded.forEach(buffer=>{
+   decoded.forEach((buffer,i)=>{
     const gain=audioContext.createGain(),source=audioContext.createBufferSource();
     gain.gain.value=0;source.buffer=buffer;source.loop=true;
-    source.connect(gain).connect(audioContext.destination);
+    if(i===2){
+     const soft=audioContext.createBiquadFilter();
+     soft.type='highshelf';soft.frequency.value=2450;soft.gain.value=-3.5;
+     source.connect(soft).connect(gain)
+    }else source.connect(gain);
+    gain.connect(audioContext.destination);
     source.start(start);tracks.push({source,gain})
-   })
+   });
+   const gain=audioContext.createGain();
+   gain.gain.value=0;gain.connect(audioContext.destination);
+   tracks.push({source:null,gain})
   }
   mix()
  }catch{
