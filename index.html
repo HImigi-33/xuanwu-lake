@@ -125,7 +125,11 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 .panel p{color:#ccd6de;font-size:15px;line-height:1.94;text-wrap:pretty}
 .panel .phase,.phase{font-size:12px;letter-spacing:.16em;color:var(--gold);gap:12px}
 #photo{display:block;width:100%;max-height:34vh;object-fit:contain;background:#03070c;cursor:zoom-in}
-#enlarge{width:100%;display:block}
+#enlarge{width:100%;display:block;position:relative;background:#040a13}
+#enlarge:disabled{cursor:progress}
+#enlarge:disabled:after{content:'影像载入中';position:absolute;inset:0;display:grid;place-items:center;font:13px var(--serif);letter-spacing:.2em;color:#c8b893}
+#enlarge:disabled #photo{opacity:0;cursor:progress}
+#photo{transition:opacity .32s ease}
 #photoFail{padding:50px 16px 24px;text-align:center}
 #lightbox{border:none;background:none;margin:auto;overflow:visible;padding:0;max-width:94vw;max-height:94vh}
 #lightbox::backdrop{background:#020612f5}
@@ -177,6 +181,43 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 @media(max-height:570px){
  :root{--top:12px}.intro{top:49%;bottom:auto;transform:translateY(-50%)}h1{font-size:8vh;margin:8px 0}.subtitle{font-size:4vh}.quote{margin:10px 0 16px;font-size:13px}#enter{height:42px}.credits{font-size:10px}#hud{top:68px}#clock{font-size:28px}#hud dl{margin-top:5px;gap:0 7px}#hud dt,#hud dd{font-size:11px}#timeline{bottom:5px}#hint{margin:0}#ticks button{flex-direction:row;gap:4px;font-size:11px}#ticks b{font-size:14px}.actions{bottom:107px}.panel{top:53%;max-height:68%}.label:after{height:6px}
 }
+/* 梁洲题签在紧凑视口分两行，给库房和界石留出各自的位置。 */
+.label.past:after{transform:translateX(var(--stem-x,0px))}
+@media(max-width:1180px){
+ .label.past{text-align:center;font-size:clamp(12px,1.85vw,16px);letter-spacing:.12em}
+ .label.past .rooms{display:block;text-align:center;font:12px/1.7 var(--serif);color:#d5bd93;letter-spacing:.1em}
+ .label.past .sep{display:none}
+}
+@media(min-width:701px) and (max-width:980px){
+ #history{width:clamp(271px,35.5vw,320px);top:49%;max-height:67%}
+ #history .pad{padding:19px}
+ #history h2{margin:8px 0}
+ #history p{font-size:14px;line-height:1.77}
+ #history p+p{margin-top:10px}
+ #history small{margin-top:12px;padding-top:10px;line-height:1.65}
+}
+@media(max-width:700px){
+ .ancient:has(#history:not([hidden])) #caption{display:none}
+ .ancient:has(#history:not([hidden])) .actions{bottom:43%}
+}
+@media(max-height:570px) and (min-width:701px){
+ #history{top:53%;max-height:62%}
+}
+@media(max-width:700px){
+ #history .pad{padding:16px 19px}
+ #history small{margin-top:10px;padding-top:8px;line-height:1.58}
+ #history p{line-height:1.75}
+ #history p+p{margin-top:9px}
+}
+@media(max-width:700px) and (min-aspect-ratio:5/4){
+ #history{left:3%;top:55%;bottom:auto;transform:translateY(-50%);width:37%;max-height:66%}
+ #history h2{font-size:17px}
+ #history p{font-size:12px}
+ #history .phase{font-size:10px;letter-spacing:0}
+ #history .pad{padding:16px 14px}
+ #history .close{width:28px;height:28px;top:8px;right:8px}
+ .ancient:has(#history:not([hidden])) .actions{bottom:12px}
+}
 /* 导览与档案在序幕、当代和明代三个视图中都可使用。 */
 #guide svg{height:23px;width:23px}
 #guideIcon{fill:currentColor;stroke-width:.65}
@@ -227,6 +268,8 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
 .references a:after{content:" ↗";font-size:11px}
 .references a:hover{color:#fff2c8}
 #about footer{margin:0 40px;padding:14px 0 20px;font-size:12px;line-height:1.85;color:#acbcc8;border-top:1px solid var(--line)}
+.scoreCredit{margin-top:7px}
+.scoreCredit a{color:#dfc79e;text-decoration-color:#dfc79e66;text-underline-offset:3px}
 @media(max-width:1060px){
  .tools{gap:14px}
  .inside #soundText{display:none}
@@ -304,7 +347,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   </button>
   <div class="divider"></div>
   <button class="tool" id="era" aria-pressed="false" title="切换古今时空"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg><span id="eraText">回到 1381 · 洪武后湖</span></button>
-  <button class="tool" id="sound" aria-pressed="false" aria-label="开启环境声"><svg viewBox="0 0 26 22"><path d="M2 9v4"/><path d="M6.4 5v12"/><path d="M10.8 2v18"/><path d="M15.2 7v8"/><path d="M19.6 4v14"/><path d="M24 9v4"/></svg><span id="soundText">环境声 · 关</span></button>
+  <button class="tool" id="sound" aria-pressed="false" aria-label="开启声音"><svg viewBox="0 0 26 22"><path d="M2 9v4"/><path d="M6.4 5v12"/><path d="M10.8 2v18"/><path d="M15.2 7v8"/><path d="M19.6 4v14"/><path d="M24 9v4"/></svg><span id="soundText">声音 · 关</span></button>
   <div class="divider"></div>
   <button id="full" class="tool" aria-label="全屏展示" title="全屏展示"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
  </div>
@@ -375,7 +418,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <ol class="process">
     <li><strong>注意</strong><p>金色的台城在我们的相册里反复出现。走到背光的湖岸，还有人坐着，举起手机的人却少了。</p></li>
     <li><strong>调查</strong><p>我们把两晚的照片和视频按时间、地点排开，对照同一画面里的明暗分界，也听人声何时退去。</p></li>
-    <li><strong>转化</strong><p>选出 12 处记忆，把现场录音分成两轨。21:45 后，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
+    <li><strong>转化</strong><p>选出 12 处记忆，让配乐随灯光退去，留下湖边的底噪。21:45 后，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
     <li><strong>共享</strong><p>你可以跟着 45 秒导览重走湖岸，也可以停在某一刻。换你来拍，哪一段南京的夜晚会留在相册里？</p></li>
    </ol>
   </section>
@@ -394,13 +437,17 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <div class="references"><a href="https://www.dajs.gov.cn/art/2022/2/28/art_40_8495.html" target="_blank" rel="noopener noreferrer" title="南京复原明代“国家档案馆”">江苏档案信息网</a><a href="https://www.ccdijl.gov.cn/ztjc/ljwh/202405/t20240511_8906957.html" target="_blank" rel="noopener noreferrer" title="吉林省纪委监委转载的史料">《玄武湖上藏宝册》</a></div>
   </section>
  </div>
- <footer>沙盘位置与灯光变化为艺术示意。相册密度只描述这组影像，无法据此推算景区客流。仪表按录音电平（dBFS）插值，未经现场声压校准。</footer>
+ <footer>
+  <p>沙盘位置与灯光变化为艺术示意。相册密度只描述这组影像，无法据此推算景区客流。仪表按录音电平（dBFS）插值，未经现场声压校准，与播放音量无关。</p>
+  <p class="scoreCredit">配乐由 <a href="https://onsound.eu/" target="_blank" rel="noopener noreferrer">Alex-Productions</a> 创作。节选自
+  <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year.html" target="_blank" rel="noopener noreferrer">Chinese New Year</a> 和
+  <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year-is-coming.html" target="_blank" rel="noopener noreferrer">Chinese New Year Is Coming</a>，经剪辑、调速和混音。
+  曲源 <a href="https://www.free-stock-music.com/" target="_blank" rel="noopener noreferrer">Free Stock Music</a> ·
+  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>。闭园后的风声底噪根据玄武湖现场录音的频谱重建。</p>
+ </footer>
 </dialog>
 <div id="notice" role="status"></div>
 <dialog id="lightbox" aria-label="现场图片"><button class="close round" aria-label="关闭大图"><svg><use href="#cross"/></svg></button><img alt=""></dialog>
-<audio id="bright" src="./assets/audio_bright.mp3" loop preload="auto"></audio>
-<audio id="dark" src="./assets/audio_dark.mp3" loop preload="auto"></audio>
-
 <script>
 'use strict';
 const $=id=>document.getElementById(id), body=document.body;
@@ -710,30 +757,66 @@ const memories=[
 ];
 let time=0,ancient=false, playing=false,selected=-1,world,loading,waiting=false;
 let guide=null,requestGuide=false;
-let soundOn=false,soundChosen=false,audioFrame, audioVersion=0;
-const tracks=[$('bright'),$('dark')];
-tracks.forEach(a=>a.volume=0);
-function mix(){
- const a=ancient?PI/2:smooth(35,160,time)*PI/2;
- const targets=soundOn?[ancient?0:.7*Math.cos(a),ancient?.22:.92*Math.sin(a)]:[0,0];
- const from=tracks.map(e=>e.volume),start=performance.now();
- cancelAnimationFrame(audioFrame);
- function step(t){
-  const amount=smooth(0,soundOn?550:200,t-start);
-  tracks.forEach((e,i)=>e.volume=clamp(from[i]+amount*(targets[i]-from[i])));
-  if(amount<1)audioFrame=requestAnimationFrame(step);else if(!soundOn)tracks.forEach(e=>e.pause())
- }
- audioFrame=requestAnimationFrame(step)
+// 三轨共用一个音频时钟。灯火和暮色是同长度乐段，第三轨是由湖岸录音重建的环境底噪。
+let soundOn=false,soundChosen=false,audioVersion=0,audioContext,quietTimer;
+const scoreFiles=['./assets/lanterns.mp3','./assets/twilight.mp3','./assets/lakeshore.mp3'];
+const buffers=[],tracks=[];
+async function loadTrack(url){
+ const response=await fetch(url);
+ if(!response.ok)throw new Error(url);
+ return audioContext.decodeAudioData(await response.arrayBuffer())
 }
-function setSound(value){
+function mix(){
+ if(!audioContext||!tracks.length)return;
+ const at=audioContext.currentTime;
+ // 先让鼓点退去。临近闭园，最后一点旋律渐弱，22:00 起增益严格为零。
+ const turn=smooth(46,76,time),dusk=smooth(79,160,time);
+ const music=ancient||time>=160?0:1-dusk;
+ const targets=soundOn?[
+  .78*music*(1-turn),
+  .62*music*turn,
+  ancient?.42:.16+.70*smooth(57,156,time)
+ ]:[0,0,0];
+ tracks.forEach(({gain},i)=>{
+  const level=gain.gain,now=level.value;
+  if(level.cancelAndHoldAtTime)level.cancelAndHoldAtTime(at);
+  else{level.cancelScheduledValues(at);level.setValueAtTime(now,at)}
+  const seconds=!soundOn?.14:ancient?.65:time>=160?.32:.54;
+  level.linearRampToValueAtTime(targets[i],at+seconds)
+ })
+}
+async function setSound(value){
  const version=++audioVersion;soundOn=value;
- $('soundText').textContent=value?'环境声 · 开':'环境声 · 关';
- $('sound').setAttribute('aria-label',value?'关闭环境声':'开启环境声');
+ clearTimeout(quietTimer);
+ $('soundText').textContent=value?'声音 · 开':'声音 · 关';
+ $('sound').setAttribute('aria-label',value?'关闭声音':'开启声音');
  $('sound').setAttribute('aria-pressed',String(value));
- if(value)Promise.all(tracks.map(e=>e.play())).catch(()=>{
-  if(version===audioVersion){setSound(false);notice('请检查两条环境声文件，或再次点击开启声音')}
- });
- mix()
+ if(!value){
+  mix();
+  quietTimer=setTimeout(()=>{if(!soundOn)audioContext?.suspend()},180);
+  return
+ }
+ try{
+  audioContext??=new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();
+  if(version!==audioVersion)return;
+  if(!tracks.length){
+   const decoded=await Promise.all(scoreFiles.map((url,i)=>buffers[i]??=loadTrack(url).catch(err=>{
+    buffers[i]=null;throw err
+   })));
+   if(version!==audioVersion)return;
+   const start=audioContext.currentTime+.035;
+   decoded.forEach(buffer=>{
+    const gain=audioContext.createGain(),source=audioContext.createBufferSource();
+    gain.gain.value=0;source.buffer=buffer;source.loop=true;
+    source.connect(gain).connect(audioContext.destination);
+    source.start(start);tracks.push({source,gain})
+   })
+  }
+  mix()
+ }catch{
+  if(version===audioVersion){setSound(false);notice('声音未载入，点击右上角声音按钮重试')}
+ }
 }
 $('sound').onclick=()=>{soundChosen=true;setSound(!soundOn)};
 if(!document.fullscreenEnabled)$('full').hidden=true;
@@ -779,13 +862,29 @@ function showMemory(index){
  auto(false);closePanels(false);selected=index;
  $('stamp').textContent=stage+'　/　'+when;
  $('subject').textContent=title;$('description').textContent=description;
- const photo=$('photo');photo.alt=title;
- $('enlarge').hidden=false;$('photoFail').hidden=true;
- photo.onerror=()=>{$('enlarge').hidden=true;$('photoFail').hidden=false};
+ // 每次用新的图像元素。迟到的下载和解码结果不能改写下一张卡片。
+ const photo=new Image(),enlarge=$('enlarge');
+ photo.id='photo';photo.alt=title;photo.decoding='async';
+ photo.style.aspectRatio=index===11?'1280/1700':index===2||index===4?'4/3':'16/9';
+ enlarge.disabled=true;enlarge.hidden=false;$('photoFail').hidden=true;
+ enlarge.replaceChildren(photo);
+ function currentPhoto(){return photo===enlarge.firstElementChild&&selected===index}
+ photo.onerror=()=>{
+  if(!currentPhoto())return;
+  enlarge.hidden=true;$('photoFail').hidden=false
+ };
+ photo.onload=async()=>{
+  try{await photo.decode()}catch{if(!photo.naturalWidth)return photo.onerror()}
+  if(currentPhoto())enlarge.disabled=false
+ };
  photo.src=src;$('detail').hidden=false;$('detail').scrollTop=0;
  world.focus(index)
 }
-$('enlarge').onclick=()=>{const img=$('lightbox').querySelector('img');img.src=$('photo').src;img.alt=$('photo').alt;$('lightbox').showModal()};
+$('enlarge').onclick=()=>{
+ const box=$('lightbox'),img=new Image();
+ img.alt=$('photo').alt;img.src=$('photo').src;
+ box.querySelector('img').replaceWith(img);box.showModal()
+};
 $('lightbox').onclick=()=>$('lightbox').close();
 document.querySelectorAll('.panel .close').forEach(b=>b.onclick=()=>closePanels());
 $('info').onclick=()=>{
@@ -828,7 +927,7 @@ const shots=[
  [25.5,30.3,5,'闭园前三分钟','树影后面的拱桥还亮着，桥上只剩两三个人。'],
  [33.2,38.4,11,'环湖路暗处栏杆','五洲闭园了。沿着栏杆，仍可以走完这一圈南京。']
 ];
-const timeScore=[[0,0],[3.5,0],[8.5,51],[11.8,55],[14.8,59],[17.6,62],[21.4,149],[24.3,152],[26.8,157],[29.8,158],[31.4,160],[33.4,161],[37.5,175],[39.4,175]];
+const timeScore=[[0,0],[3.5,0],[8.5,51],[11.8,55],[14.8,59],[16.4,77],[18.4,99],[21.4,149],[24.3,152],[26.8,157],[29.8,158],[31.4,160],[33.4,161],[37.5,175],[39.4,175]];
 function scoreAt(seconds){
  for(let i=1;i<timeScore.length;i++){
   const [end,to]=timeScore[i],[start,from]=timeScore[i-1];
@@ -1235,7 +1334,8 @@ function model(T,{OrbitControls}){
  }));
  ground.rotation.x=PI/2;ground.position.y=.118;scene.add(ground);
  const trail=rim.map(p=>offset(p,.135,.149));outline(ring,trail,true);
- for(let i=0;i<36;i++){let p=offset(route.getPointAt(i/36),.12,.31);stones.add(p,0xffce7a,.45)}
+ const boundaryStones=Array.from({length:36},(_,i)=>offset(route.getPointAt(i/36),.12,.31));
+ for(const p of boundaryStones)stones.add(p,0xffce7a,.45)
  for(let i=1;i<rim.length;i++){
   const a=rim[i-1],b=rim[i],edge=(p,y)=>v(p.x,y,p.z);
   quad(terrain,edge(a,-.08),edge(b,-.08),edge(b,.134),edge(a,.134),C(0x384759));
@@ -1765,8 +1865,10 @@ function model(T,{OrbitControls}){
  labelAt('菱洲',1208,626,.97);labelAt('翠洲',1228,441,.71);
  labelAt('玄武门',855,662,1.20,'place');
  labelAt('环湖路 9.8km · 24h 开放',1392,567,.26,'place');
- labelAt('明后湖黄册库 · 900 余间国家档案馆',1056,389,1.69,'past');
- labelAt('36 块后湖界石',1325,405,.34,'past');
+ labelAt('',1056,389,1.69,'past');
+ labels.at(-1).div.innerHTML='<span>明后湖黄册库<span class="sep"> · </span><span class="rooms">900 余间国家档案馆</span></span>';
+ const stone=boundaryStones.reduce((a,b)=>b.x-b.z>a.x-a.z?b:a);
+ tag('36 块后湖界石',stone.x,.34,stone.z,'past');
  labelAt('台城明城墙',1209,886,.83,'place');
  const fieldSites=[[864,605],[981,551],[926,376],[1127,856],[1036,691],[1142,431],[1001,459],[1166,736],[1308,555],[1436,720],[930,636],[1439,860]];
  memories.forEach((m,i)=>{[m[5],m[6]]=XY(...fieldSites[i])});
@@ -1813,10 +1915,14 @@ function model(T,{OrbitControls}){
   controls.enabled=false;controls.update();
   flight={eye,look,destination,target,start:performance.now(),duration:still?1:duration}
  }
+ function bottomCard(){return w<=700&&w/h<1.25}
  function home(){
   const narrow=w/h<.86;
-  const target=ancient?v(narrow?.46:-3.65,.32,narrow?3.6:.32):v(.54,.19,1.18);
-  const a=narrow?.94:ancient?.606:.509,d=dist*(ancient?(narrow?1.06:1.24):1.018);
+  // 窄幅投影仍是左右排版，只有底部卡片才向上让出画面。
+  const bottom=bottomCard(),compact=1-smooth(760,1190,w);
+  const target=ancient?v(bottom?.46:-3.65-2.95*compact,.32,bottom?3.6:.32):v(.54,.19,1.18);
+  const a=ancient?(bottom?.94:.606):(narrow?.94:.509);
+  const d=dist*(ancient?(bottom?1.06:1.24+.21*compact):1.018);
   return [target.clone().add(v(0,Math.sin(a)*d,Math.cos(a)*d)),target]
  }
  function reset(now=false){
@@ -1868,7 +1974,7 @@ function model(T,{OrbitControls}){
    [33,base,dist*1.01,finalAngle,.03],
    [35.6,11,.58,.51,.19],[37.5,11,.60,.53,.17],
    [39.4,base,dist*1.01,finalAngle,.05],
-   [42.9,master[1],master[0].distanceTo(master[1]),narrow?.94:.606,0]
+   [42.9,master[1],master[0].distanceTo(master[1]),bottomCard()?.94:.606,0]
   ];
   function pose([at,ref,r,a,az]){
    let p;
@@ -1905,6 +2011,7 @@ function model(T,{OrbitControls}){
   controls.update();camera.updateMatrixWorld()
  }
  const occupied=[];
+ let historyBounds=null;
  function project(item,visible,marker=false){
   const d=item.div;
   if(!visible){d.hidden=true;return}
@@ -1913,8 +2020,25 @@ function model(T,{OrbitControls}){
   let X=x,Y=y;
   if(marker){
    const r=w<700?12:17;occupied.push([x-r,y-r,x+r,y+r])
+  }else if(item.kind==='past'){
+   d.hidden=false;
+   const half=d.offsetWidth/2,height=d.offsetHeight;
+   const bottom=bottomCard();
+   const card=historyBounds;
+   let min=half+10;
+   if(card&&Y>card.top-10&&Y-height<card.bottom+10){
+    if(bottom)Y=Math.min(Y,card.top-10);
+    else min=card.right+half+14
+   }
+   X=Math.min(w-half-10,Math.max(min,x));
+   for(const [l,u,r,b] of occupied){
+    if(X+half>l-8&&X-half<r+8&&Y>u-6&&Y-height<b+6)Y=u-6
+   }
+   if(Y-height<60||Math.abs(x-X)>half+5){d.hidden=true;return}
+   d.style.setProperty('--stem-x',(x-X).toFixed(1)+'px');
+   occupied.push([X-half,Y-height,X+half,Y])
   }else{
-   const narrow=w<700,half=item.kind==='place'?d.textContent.length*6.2:item.kind==='past'?d.textContent.length*(narrow?6:9):(narrow?14:20);
+   const narrow=w<700,half=item.kind==='place'?d.textContent.length*6.2:(narrow?14:20);
    const height=narrow?17:23,stem=narrow?10:17;
    X=Math.min(w-half-7,Math.max(half+7,x));
    for(let j=0;j<4;j++){
@@ -1952,6 +2076,7 @@ function model(T,{OrbitControls}){
    m.div.classList.toggle('current',!!guide&&i===guide.index);
    m.div.classList.toggle('seek',seek);project(m,show,true)
   }
+  historyBounds=ancient&&!$('history').hidden?$('history').getBoundingClientRect():null;
   for(let [i,item] of labels.entries()){
    let show=ancient?item.kind==='past'&&fold>.45:item.kind!=='past'&&fold<.5;
    if(selected>=0||(!ancient&&seek&&i<5&&pointing&&hit.distanceTo(item.p)<1.45))show=false;
