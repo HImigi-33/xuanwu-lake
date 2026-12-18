@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
 <title>被灯光筛选的记忆：玄武湖入夜后的“留痕”与“无痕” · 记住南京</title>
-<link rel="preload" href="./assets/lake.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/lake.woff2?v=5" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23070b14'/%3E%3Cpath d='M7 26a17 17 0 0 1 34 0M4 31q10-4 20 0t20 0M10 37q7-3 14 0t14 0M14 24l10-5 10 5M20 24v4m8-4v4' stroke='%23efcc8d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-@font-face{font-family:Lake;src:url("./assets/lake.woff2?v=4") format("woff2");font-display:swap}
+@font-face{font-family:Lake;src:url("./assets/lake.woff2?v=5") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;--ink:#070b14;--paper:#f5f0df;--gold:#efcc8d;--dim:#b6c2cc;
   --line:#ebdbb732;--serif:Lake,"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
@@ -555,8 +555,8 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   <button class="close round" aria-label="收起对照卡"><svg><use href="#cross"/></svg></button>
   <div class="pad"><div class="phase">1381　/　洪武十四年</div><h2>后湖，灯火止步</h2>
   <p>明代，南京人称玄武湖为后湖。朝廷在湖中设库，收藏登记全国户口与田土的黄册。纸册怕火，入夜严禁点灯。</p>
-  <p>六百年前，黑暗守护着国家的档案。六百年后，灯光筛选着我们手机里留下的南京。</p>
-  <p class="guideHistory">六百年前，后湖禁灯，守护全国的黄册。今天，南京的灯火进了我们的相册。</p>
+  <p>黄册里记着一户人家有几口人、几亩田。今天，我们把台城拍进相册，却很少拍下身旁坐着的人。回到同一片湖岸，谁来记下他们在南京度过的这一个晚上？</p>
+  <p class="guideHistory">后湖禁灯，守的是国家的黄册。今天借着灯光，我们把南京存进自己的相册。</p>
   <small>梁洲 · 明后湖黄册库<br>1490 年设 36 块后湖界石，至明末库房达 900 余间。金线勾勒后世规模，金点标示界石。</small></div>
  </aside>
 </main>
@@ -586,7 +586,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
     <li><strong>注意</strong><p>金色的台城在我们的相册里反复出现。走到背光的湖岸，还有人坐着，举起手机的人却少了。</p></li>
     <li><strong>调查</strong><p>我们把两晚的影像按时间和地点排开。9 月 19 日，空船码头与人群经过的柳树下，两张照片只差四分钟。</p></li>
     <li><strong>转化</strong><p>选出 12 处记忆，让配乐随灯光退去，留下湖边的底噪。21:45 后，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
-    <li><strong>共享</strong><p>你可以跟着 48 秒导览重走湖岸，也可以停在某一刻。换你来拍，哪一段南京的夜晚会留在相册里？</p></li>
+    <li><strong>共享</strong><p>明代的黄册记下户口与田土。今天，谁来记下台城脚下吹晚风的人？换你来拍，哪一段南京的夜晚会留在相册里？</p></li>
    </ol>
   </section>
   <section class="evidence" aria-labelledby="recordsHeading">
@@ -614,7 +614,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   <p>9 月 19 日，码头的照片里没有人，柳树下却有人迎面走来。码头冷清，也可能和游船停运有关。单凭这两张照片，我们无法判断灯光对人流的影响。</p>
   <div class="albumPair">
    <button data-pic="10"><img loading="lazy" src="./assets/m10_empty_boats.webp" alt="暗岸边停放的小船"><span>20:08　空船码头</span></button>
-   <button data-pic="1"><img loading="lazy" src="./assets/m02_walkway_crowd.webp" alt="柳树灯光下走过的人群"><span>20:12　绿柳步道</span></button>
+   <button data-pic="1"><img loading="lazy" src="./assets/m02_walkway_crowd.webp?v=2" alt="柳树灯光下走过的人群"><span>20:12　绿柳步道</span></button>
   </div>
  </section>
  <section class="listening" aria-labelledby="soundHead">
@@ -630,7 +630,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   <details><summary>查看时间和测量方法</summary><p>时间取自视频文件名或拍摄元数据。每段视频使用 FFmpeg volumedetect 读取第一条音轨的平均电平，单位为 dBFS。各段长度、设备和位置不同，只用于描述这些录音。柱高从 −40 dBFS 起算，横向间距不代表时长。</p><ol id="sampleList"></ol></details>
  </section>
  <footer>
-  <p>沙盘位置与灯光变化为艺术示意。夜游时间串联两晚的影像。“相册留痕”合计两晚在同一十分钟内的已知记录。录音电平仅在有对应视频的分钟显示，未经现场声压校准，不能据此推算客流。</p>
+  <p>公开影像中可辨认的路人面部已作局部模糊。封面背影、沙盘位置与灯光变化为艺术示意。夜游时间串联两晚的影像。“相册留痕”合计两晚在同一十分钟内的已知记录。录音电平仅在有对应视频的分钟显示，未经现场声压校准，不能据此推算客流。</p>
   <p class="scoreCredit">配乐由 <a href="https://onsound.eu/" target="_blank" rel="noopener noreferrer">Alex-Productions</a> 创作。节选自
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year.html" target="_blank" rel="noopener noreferrer">Chinese New Year</a> 和
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year-is-coming.html" target="_blank" rel="noopener noreferrer">Chinese New Year Is Coming</a>，经剪辑、调速和混音。
@@ -1127,14 +1127,14 @@ addEventListener('resize',()=>{clearTimeout(repaint);repaint=setTimeout(()=>{if(
 <script>
 // 图片、标题、时间、阶段、文字。下方按导览图点位注入沙盘横纵坐标。
 const memories=[
- ['./assets/m01_xuanwumen.webp','玄武门入口','21:49','亮灯留痕','三个门洞都亮着，门前挤满了人。画面最下边，一排后脑勺挡住了路。'],
- ['./assets/m02_walkway_crowd.webp','环洲绿柳步道','20:12','亮灯留痕','柳条一直垂到行人头顶。左边的商亭亮着，几个人从树下朝镜头这边走来。'],
+ ['./assets/m01_xuanwumen.webp?v=2','玄武门入口','21:49','亮灯留痕','三个门洞都亮着，门前挤满了人。画面最下边，一排后脑勺挡住了路。'],
+ ['./assets/m02_walkway_crowd.webp?v=2','环洲绿柳步道','20:12','亮灯留痕','柳条一直垂到行人头顶。左边的商亭亮着，几个人从树下朝镜头这边走来。'],
  ['./assets/m03_skyline_boats.webp','西岸城市倒影','19:20','亮灯留痕','天还没黑透，高楼的灯已经在湖里亮了。远处一排小船，只看得见零星的光。'],
  ['./assets/m04_ming_wall.webp','台城明城墙','20:11','亮灯留痕','城墙顶上，灯一盏挨着一盏。树枝挡住了半截墙，水里还能看见整片金色。'],
  ['./assets/m05_wall_boat.webp','城墙与夜游船','19:25','亮灯留痕','岸边的荷叶只剩下一圈黑边。一只亮着蓝灯的船，正从城墙的倒影里经过。'],
- ['./assets/m11_bridge_2157.webp','五洲拱桥','21:57','退潮临界','离闭园还有三分钟。隔着几棵树，桥上只看得见两三个小小的人影。'],
+ ['./assets/m11_bridge_2157.webp?v=2','五洲拱桥','21:57','退潮临界','离闭园还有三分钟。隔着几棵树，桥上露出一排小小的人影。'],
  ['./assets/m07_purple_tree.webp','紫灯树下暗岸','20:10','退潮临界','紫白色的灯照亮了树冠，水面上也有一小片紫光。夹在两片光之间的湖岸，照片里却看不清。'],
- ['./assets/m06_dark_leave.webp','散场的暗处步道','21:53','退潮临界','前面的人沿着步道往外走。头顶的柳条垂下来，远一点的背影就分不清了。'],
+ ['./assets/m06_dark_leave.webp?v=2','散场的暗处步道','21:53','退潮临界','前面的人沿着步道往外走。头顶的柳条垂下来，远一点的背影就分不清了。'],
  ['./assets/m09_light_cut.webp','光暗刀口','20:19','暗处无痕','左边的叶子，一片片都能数清。往右看，湖面黑了，只剩对岸一小段灯。'],
  ['./assets/m08_quiet_dome.webp','紫金山暗影远岸','21:55','暗处无痕','山和夜空几乎连在一起。远岸亮着一座半圆形的建筑，水上只剩几道短短的光。'],
  ['./assets/m10_empty_boats.webp','空船码头','20:08','暗处无痕','一排空船停在水面上，远处还亮着城里的灯。码头的冷清，也可能和游船停运有关。'],
