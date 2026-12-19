@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
 <title>被灯光筛选的记忆：玄武湖入夜后的“留痕”与“无痕” · 记住南京</title>
-<link rel="preload" href="./assets/lake.woff2?v=5" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/lake.woff2?v=6" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23070b14'/%3E%3Cpath d='M7 26a17 17 0 0 1 34 0M4 31q10-4 20 0t20 0M10 37q7-3 14 0t14 0M14 24l10-5 10 5M20 24v4m8-4v4' stroke='%23efcc8d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-@font-face{font-family:Lake;src:url("./assets/lake.woff2?v=5") format("woff2");font-display:swap}
+@font-face{font-family:Lake;src:url("./assets/lake.woff2?v=6") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;--ink:#070b14;--paper:#f5f0df;--gold:#efcc8d;--dim:#b6c2cc;
   --line:#ebdbb732;--serif:Lake,"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
@@ -585,7 +585,7 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
    <ol class="process">
     <li><strong>注意</strong><p>金色的台城在我们的相册里反复出现。走到背光的湖岸，还有人坐着，举起手机的人却少了。</p></li>
     <li><strong>调查</strong><p>我们把两晚的影像按时间和地点排开。9 月 19 日，空船码头与人群经过的柳树下，两张照片只差四分钟。</p></li>
-    <li><strong>转化</strong><p>选出 12 处记忆，让配乐随灯光退去，留下湖边的底噪。21:45 后，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
+    <li><strong>转化</strong><p>选出 12 处记忆，让配乐随灯光退去，留下湖边的底噪。自由探索时，从 21:45 起，观众得亲手把光移到暗处，岸边的影像才会显现。</p></li>
     <li><strong>共享</strong><p>明代的黄册记下户口与田土。今天，谁来记下台城脚下吹晚风的人？换你来拍，哪一段南京的夜晚会留在相册里？</p></li>
    </ol>
   </section>
@@ -630,7 +630,8 @@ h1{font:normal clamp(46px,5.3vw,106px)/1.25 var(--serif);letter-spacing:.064em;m
   <details><summary>查看时间和测量方法</summary><p>时间取自视频文件名或拍摄元数据。每段视频使用 FFmpeg volumedetect 读取第一条音轨的平均电平，单位为 dBFS。各段长度、设备和位置不同，只用于描述这些录音。柱高从 −40 dBFS 起算，横向间距不代表时长。</p><ol id="sampleList"></ol></details>
  </section>
  <footer>
-  <p>公开影像中可辨认的路人面部已作局部模糊。封面背影、沙盘位置与灯光变化为艺术示意。夜游时间串联两晚的影像。影像卡上的阶段按拍摄时间划分：21:45 前为“亮灯留痕”，21:45 至 22:00 闭园为“退潮临界”，闭园后为“暗处无痕”。“相册留痕”合计两晚在同一十分钟内的已知记录。录音电平仅在有对应视频的分钟显示，未经现场声压校准，不能据此推算客流。</p>
+  <p>公开影像中可辨认的路人面部已作局部模糊。封面背影、沙盘位置与灯光变化为艺术示意。夜游时钟串联两个晚上的记录。自由探索时，21:45 前可直接点开早段的 7 处记忆，21:45 起可用微光寻找全部 12 处。光点按时段分组，拍摄时间以影像卡为准。</p>
+  <p>影像卡按拍摄时段标注：21:45 前为“亮灯留痕”，21:45 至闭园前为“退潮临界”，闭园后为“暗处无痕”。“相册留痕”合计两晚在同一十分钟内的已知记录。录音电平仅在有对应视频的分钟显示，未经现场声压校准，不能据此推算客流。</p>
   <p class="scoreCredit">配乐由 <a href="https://onsound.eu/" target="_blank" rel="noopener noreferrer">Alex-Productions</a> 创作。节选自
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year.html" target="_blank" rel="noopener noreferrer">Chinese New Year</a> 和
   <a href="https://www.free-stock-music.com/alex-productions-chinese-new-year-is-coming.html" target="_blank" rel="noopener noreferrer">Chinese New Year Is Coming</a>，经剪辑、调速和混音。
@@ -2394,7 +2395,7 @@ function model(T,{OrbitControls}){
  labelAt('玄武门',855,662,1.20,'place');
  labelAt('环湖路 9.8km · 24h 开放',1392,567,.26,'place');
  labelAt('',1056,389,1.69,'past');
- labels.at(-1).div.innerHTML='<span>明后湖黄册库<span class="sep"> · </span><span class="rooms">近千间国家档案馆</span></span>';
+ labels.at(-1).div.innerHTML='<span>明后湖黄册库<span class="sep"> · </span><span class="rooms">先后建成近千间库房</span></span>';
  const stone=boundaryStones.reduce((a,b)=>b.x-b.z>a.x-a.z?b:a);
  tag('36 块后湖界石',stone.x,.34,stone.z,'past');
  labelAt('台城明城墙',1197,826,.74,'place');
@@ -2609,7 +2610,7 @@ function model(T,{OrbitControls}){
    const pixel=m.p.clone().project(camera);
    const nearby=illuminating&&(Math.hypot(hit.x-m.p.x,hit.z-m.p.z)<(w<700?1.72:1.14)||
     Math.hypot((pixel.x-cursor.x)*w,(pixel.y-cursor.y)*h)<(w<700?80:104));
-   // 21:45 前按拍摄时间展出已拍下的影像。进入暗处后，手中的微光能找回所有影像。
+   // 自由探索以 21:45 为分界。前段一起显示早段组，后段用微光寻找所有影像。
    const show=!ancient&&fold<.2&&selected<0&&(guide?(i===guide.index||guide.index===1&&i===10||(!seek&&early[i])):(seek?nearby:early[i]));
    m.div.classList.toggle('current',!!guide&&i===guide.index);
    m.div.classList.toggle('seek',seek);project(m,show,true)
